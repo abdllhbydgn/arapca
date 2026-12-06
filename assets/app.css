@@ -795,3 +795,20 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(124, 92, 255, 
 
 .foot-b .foot-link { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
 .foot-b .foot-link:hover { color: var(--gold2); border-bottom-color: currentColor; }
+
+/* Cümle Kur: sade düzen / Sentence builder: simpler layout */
+.ck-out { margin: 0 0 16px; }
+.ck-lab { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #EA580C; margin-bottom: 4px; }
+.ck-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: #EA580C; color: #fff; font-size: 13px; font-weight: 900; }
+.ck-sec > b { font-size: 16px; }
+.ck-tc { flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.25; }
+.ck-tc small, .ck-mini .chip small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.ck-tc.on small, .ck-mini .chip.on small { color: rgba(255,255,255,.85); }
+#ckQV { margin-bottom: 10px; }
+.ck-more { border: 1.5px dashed var(--line); border-radius: 14px; padding: 12px 14px; }
+.ck-more > summary { cursor: pointer; font-weight: 800; color: var(--navy); list-style: none; }
+.ck-more > summary::-webkit-details-marker { display: none; }
+.ck-more > summary small { font-weight: 600; color: var(--muted); }
+:root[data-theme="dark"] .ck-more > summary { color: #fff; }
+.ck-more[open] > summary { margin-bottom: 12px; }
+.ck-hint { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
