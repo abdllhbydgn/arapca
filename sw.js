@@ -1,24 +1,24 @@
 // Arapça Öğren — Service Worker
 // Siteyi bir kez (internetteyken) açtıktan sonra tüm portal ve veriler internetsiz de çalışır.
 // İçerik güncellendiğinde CACHE_NAME sürümünü artırın; tarayıcı eski önbelleği silip yenisini indirir.
-const CACHE_NAME = 'arapca-ogren-v68';
+const CACHE_NAME = 'arapca-ogren-v69';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/app.css?v=68',
-  './assets/tr-config.js?v=68',
-  './assets/app.js?v=68',
+  './assets/app.css?v=69',
+  './assets/tr-config.js?v=69',
+  './assets/app.js?v=69',
   './assets/logo.png',
-  './assets/legal.js?v=68',
+  './assets/legal.js?v=69',
   './assets/logo-ayn.png',
   './assets/portal-logo-seffaf.png',
   './assets/nscs-logo-beyaz.png',
-  './data/dict.js?v=68',
-  './data/content.js?v=68',
-  './data/ortak.js?v=68',
-  './data/verbs.js?v=68',
-  './assets/fb-config.js?v=68',
-  './assets/members.js?v=68',
+  './data/dict.js?v=69',
+  './data/content.js?v=69',
+  './data/ortak.js?v=69',
+  './data/verbs.js?v=69',
+  './assets/fb-config.js?v=69',
+  './assets/members.js?v=69',
   './manifest.json',
   './icon-192.png',
   './favicon.png',
@@ -54,6 +54,11 @@ self.addEventListener('fetch', (event) => {
     return res;
   };
   if (sameOrigin && /\/audio\/[^/]+\.mp3$/.test(url.pathname)) {
+    event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put)));
+    return;
+  }
+  // Sürüm numaralı (?v=N) dosyalar ve yazı tipleri: önce önbellek (anında açılır; yeni sürümde adres değiştiği için güncel kalır)
+  if (isFont || (sameOrigin && /[?&]v=d+/.test(url.search))) {
     event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put)));
     return;
   }

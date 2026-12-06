@@ -35,6 +35,19 @@
   function acctBtn() {
     const b = $('#acctBtn');
     if (!b) return;
+    // Firebase yanıtı gelmeden önce son bilinen durum gösterilir (yenilemede "Giriş yap" yanıp sönmesin)
+    let last = null; try { last = localStorage.getItem('masri.acct'); } catch (e) {}
+    if (!ST.ready) {
+      if (last === null) { b.hidden = true; return; }
+      b.hidden = false;
+      if (last !== '0') {
+        b.className = 'tbtn acct-me';
+        b.innerHTML = avatar(last, '', '') + '<span class="acct-t">' + esc(last.trim().split(/s+/)[0]) + '</span>';
+        b.href = '#/hesabim'; return;
+      }
+    } else {
+      try { localStorage.setItem('masri.acct', ST.user ? ((ST.prof && ST.prof.name) || ST.user.displayName || ST.user.email || '?') : '0'); } catch (e) {}
+    }
     b.hidden = false;
     if (ST.user) {
       const nm = (ST.prof && ST.prof.name) || ST.user.displayName || ST.user.email || '?';
