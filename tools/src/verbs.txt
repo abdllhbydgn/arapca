@@ -88,3 +88,47 @@ yetişmek (zamanında varmak)|لحق~la7a2|لحق~la7a2|لحق~l7a2|الحق~el7
 kalkmak (yataktan)|قام~2aam|قم~2om|قوم~2oom|قوم~2oom|قامت~2aamit|قاموا~2aamoo||
 dönmek (çevirmek)|لف~laff|لفي~laffay|لف~lef|لف~lef|لفت~laffit|لفوا~laffoo||
 gücü yetmek / yapabilmek|قدر~2adar|قدر~2adar|قدر~2dar|اقدر~e2dar|قدرت~2adarit|قدروا~2adaroo||
+giymek|لبس~lebis|لبس~lebis|لبس~lbis|البس~elbis|لبست~lebsit|لبسوا~lebsoo||
+inmek / aşağı inmek|نزل~nezel|نزل~nezel|نزل~nzel|انزل~enzel|نزلت~nezlit|نزلوا~nezloo||
+yukarı çıkmak|طلع~Tele3|طلع~Tele3|طلع~Tla3|اطلع~eTla3|طلعت~Tel3it|طلعوا~Tel3oo||
+binmek (araca)|ركب~rekeb|ركب~rekeb|ركب~rkab|اركب~erkab|ركبت~rekbit|ركبوا~rekboo||
+yolculuk etmek|سافر~saafer|سافر~saafer|سافر~saafer|سافر~saafer|سافرت~saaferit|سافروا~saaferoo||مسافر~mesaafer
+cevap vermek|رد~radd|ردي~radday|رد~rod|رد~rod|ردت~raddit|ردوا~raddoo||
+çekmek|شد~shadd|شدي~shadday|شد~shod|شد~shod|شدت~shaddit|شدوا~shaddoo||
+basmak (düğmeye)|ضغط~Daghat|ضغط~Daghat|ضغط~Dghat|اضغط~eDghat|ضغطت~Daghatit|ضغطوا~Daghatoo||
+uzatmak|مد~medd|مدي~medday|مد~modd|مد~medd|مدت~meddit|مدوا~meddoo||
+sökmek / çözmek|فك~fakk|فكي~fakkay|فك~fokk|فك~fokk|فكت~fakkit|فكوا~fakkoo||
+saymak|عد~3add|عدي~3adday|عد~3odd|عد~3odd|عدت~3addit|عدوا~3addoo||
+denemek / sınamak|جرب~garrab|جرب~garrab|جرب~garrab|جرب~garrab|جربت~garrabit|جربوا~garraboo||
+çabalamak / denemek|حاول~7aawel|حاول~7aawel|حاول~7aawel|حاول~7aawel|حاولت~7aawelit|حاولوا~7aaweloo||
+gözden geçirmek|راجع~raaga3|راجع~raaga3|راجع~raaga3|راجع~raaga3|راجعت~raaga3it|راجعوا~raaga3oo||
+toplanmak (toplantı yapmak)|اجتمع~egtama3|اجتمع~egtama3|جتمع~gtame3|اجتمع~egtame3|اجتمعت~egtama3it|اجتمعوا~egtama3oo||
+istemek (talep etmek) / sipariş vermek|طلب~Talab|طلب~Talab|طلب~Tlob|اطلب~eTlob|طلبت~Talabit|طلبوا~Talaboo||
+yüklemek / sevk etmek|شحن~sha7an|شحن~sha7an|شحن~sh7an|اشحن~esh7an|شحنت~sha7anit|شحنوا~sha7anoo||
+yüklemek (mal yüklemek)|حمل~7ammel|حمل~7ammel|حمل~7ammel|حمل~7ammel|حملت~7ammelit|حملوا~7ammeloo||
+düzenlemek / sıralamak|رتب~rattab|رتب~rattab|رتب~rattab|رتب~rattab|رتبت~rattabit|رتبوا~rattaboo||
+yapıştırmak|لزق~lazza2|لزق~lazza2|لزق~lazza2|لزق~lazza2|لزقت~lazza2it|لزقوا~lazza2oo||
+monte etmek / takmak|ركب~rakkeb|ركب~rakkeb|ركب~rakkeb|ركب~rakkeb|ركبت~rakkebit|ركبوا~rakkeboo||
+araba sürmek|سوق~sawwa2|سوق~sawwa2|سوق~sawwa2|سوق~sawwa2|سوقت~sawwa2it|سوقوا~sawwa2oo||
+ziyaret etmek|زور~zawwar|زور~zawwar|زور~zawwar|زور~zawwar|زورت~zawwarit|زوروا~zawwaroo||
+kaldırmak / çıkarmak (taşımak)|شال~shaal|شل~shel|شيل~sheel|شيل~sheel|شالت~shaalit|شالوا~shaaloo||
+açıklamak|شرح~shara7|شرح~shara7|شرح~shra7|اشرح~eshra7|شرحت~shara7it|شرحوا~shara7oo||
+çizmek|رسم~rasam|رسم~rasam|رسم~rsem|ارسم~ersem|رسمت~rasamit|رسموا~rasamoo||
+kaydetmek|سجل~saggel|سجل~saggel|سجل~saggel|سجل~saggel|سجلت~saggelit|سجلوا~saggeloo||
+yazdırmak (çıktı almak)|طبع~Taba3|طبع~Taba3|طبع~Tba3|اطبع~eTba3|طبعت~Taba3it|طبعوا~Taba3oo||
+onaylamak / kabul etmek (izin vermek)|وافق~waafe2|وافق~waafe2|وافق~waafe2|وافق~waafe2|وافقت~waafe2it|وافقوا~waafe2oo||
+rezervasyon yapmak|حجز~7agaz|حجز~7agaz|حجز~7gez|احجز~e7gez|حجزت~7agazit|حجزوا~7agazoo||
+oynamak|لعب~le3eb|لعب~le3eb|لعب~l3ab|العب~el3ab|لعبت~le3bit|لعبوا~le3boo||
+maaşını almak / tahsil etmek|قبض~2abaD|قبض~2abaD|قبض~2baD|اقبض~e2baD|قبضت~2abaDit|قبضوا~2abaDoo||
+teşekkür etmek|شكر~shakar|شكر~shakar|شكر~shkor|اشكر~eshkor|شكرت~shakarit|شكروا~shakaroo||
+affetmek|سامح~saame7|سامح~saame7|سامح~saame7|سامح~saame7|سامحت~saame7it|سامحوا~saame7oo||
+odaklanmak|ركز~rakkez|ركز~rakkez|ركز~rakkez|ركز~rakkez|ركزت~rakkezit|ركزوا~rakkezoo||
+ağlamak|عيط~3ayyaT|عيط~3ayyaT|عيط~3ayyaT|عيط~3ayyaT|عيطت~3ayyaTit|عيطوا~3ayyaToo||
+öğle yemeği yemek|اتغدى~etghadda|اتغدي~etghadday|تغدى~tghadda|اتغدى~etghadda|اتغدت~etghaddit|اتغدوا~etghaddoo|d|
+akşam yemeği yemek|اتعشى~et3ashsha|اتعشي~et3ashshay|تعشى~t3ashsha|اتعشى~et3ashsha|اتعشت~et3ashshit|اتعشوا~et3ashshoo|d|
+kahvaltı yapmak|فطر~feTer|فطر~feTer|فطر~fTar|افطر~efTar|فطرت~feTrit|فطروا~feTroo||
+toplamak (bir araya getirmek)|جمع~gama3|جمع~gama3|جمع~gma3|اجمع~egma3|جمعت~gama3it|جمعوا~gama3oo||
+sunmak / başvurmak|قدم~2addem|قدم~2addem|قدم~2addem|قدم~2addem|قدمت~2addemit|قدموا~2addemoo||
+evlenmek|اتجوز~etgawwez|اتجوز~etgawwez|تجوز~tgawwez|اتجوز~etgawwez|اتجوزت~etgawwezit|اتجوزوا~etgawwezoo||
+takip etmek|تابع~taabe3|تابع~taabe3|تابع~taabe3|تابع~taabe3|تابعت~taabe3it|تابعوا~taabe3oo||
+emin olmak / kontrol etmek (doğrulamak)|اتأكد~eta2akked|اتأكد~eta2akked|تأكد~ta2akked|اتأكد~eta2akked|اتأكدت~eta2akkedit|اتأكدوا~eta2akkedoo||

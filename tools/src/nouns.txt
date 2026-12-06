@@ -136,3 +136,153 @@ a|dikkatlice|بحرص|be7erS
 a|birlikte|سوا|sawa
 a|tek başına|لوحدي|le-wa7dy
 a|tekrar|تاني|tany
+p|mutfak|مطبخ|maTba5
+p|oda|أوضة|oDa
+p|salon|صالة|Saala
+p|asansör|أسانسير|asansayr
+p|merdiven|سلم|sellem
+p|çatı / teras|سطح|saT7
+p|park|حديقة|7adee2a
+p|sinema|سينما|seenema
+p|restoran|مطعم|maT3am
+p|kafe|كافيه|kafeeh
+p|fırın|مخبز|ma5baz
+p|kuaför / berber|حلاق|7alla2
+p|istasyon|محطة|ma7aTTa
+p|köprü|كوبري|kobry
+p|deniz|بحر|ba7r
+p|mahalle|حي|7ayy
+p|köy|قرية|2arya
+p|mağaza / dükkan|محل|ma7all
+p|terzi|ترزي|tarzy
+p|laboratuvar|معمل|ma3mal
+n|bardak|كوباية|koobaaya
+n|tabak|طبق|Taba2
+n|kaşık|معلقة|me3la2a
+n|çatal|شوكة|shooka
+n|bıçak|سكينة|sekkeena
+n|şeker|سكر|sokkar
+n|tuz|ملح|mel7
+n|süt|لبن|laban
+n|peynir|جبنة|gebna
+n|yumurta|بيض|beyD
+n|tavuk|فراخ|feraakh
+n|et|لحمة|la7ma
+n|balık|سمك|samak
+n|pirinç|رز|rozz
+n|makarna|مكرونة|makarOna
+n|çorba|شوربة|shorba
+n|salata|سلطة|salaTa
+n|elma|تفاح|toffa7
+n|muz|موز|mooz
+n|portakal|برتقان|bortoaan
+n|domates|طماطم|Tamaatem
+n|patates|بطاطس|baTaaTes
+n|soğan|بصل|baSal
+n|limon|ليمون|leemoon
+n|meyve suyu|عصير|3aSeer
+n|buzdolabı|تلاجة|tallaaga
+n|televizyon|تليفزيون|televizyoon
+n|şarj aleti|شاحن|shaa7en
+n|kulaklık|سماعة|sammaa3a
+n|ayakkabı|جزمة|gazma
+n|çorap|شراب|sharaab
+n|şapka|طاقية|Taa2eyya
+n|kemer|حزام|7ezaam
+n|gözlük|نضارة|naDDaara
+n|saat (kol saati)|ساعة|saa3a
+n|cüzdan|محفظة|ma7fazza
+n|şemsiye|شمسية|shamseyya
+n|battaniye|بطانية|baTTaneyya
+n|yastık|مخدة|me5adda
+n|havlu|فوطة|fooTa
+n|sabun|صابون|Saaboon
+n|doktor|دكتور|doktoor
+n|öğretmen|مدرس|modarres
+n|öğrenci|طالب|Taaleb
+n|arkadaş|صاحب|Saa7eb
+n|anne|ماما|maama
+n|baba|بابا|baaba
+n|çocuk|ولد|walad
+n|kız|بنت|bent
+n|kadın|ست|sett
+n|adam|راجل|raagel
+n|komşu|جار|gaar
+n|şoför|سواق|sawwa2
+n|sevkiyat / yük|شحنة|sha7na
+n|konteyner|كونتينر|kontenar
+n|fiyat|سعر|se3r
+n|indirim|خصم|khaSm
+n|hesap|حساب|7esaab
+n|çek|شيك|sheek
+n|borç|دين|deyn
+n|kira|إيجار|eegaar
+n|vergi|ضريبة|Dareeba
+n|e-posta|إيميل|eemayl
+n|fotoğraf|صورة|Soora
+n|video|فيديو|fedyoo
+n|dosya|ملف|malaff
+n|masa|ترابيزة|trabeyza
+n|sandalye|كرسي|korsy
+n|pencere|شباك|shebbaak
+n|ışık|نور|noor
+n|klima|تكييف|takyeef
+n|elektrik|كهربا|kahraba
+n|internet|إنترنت|enternet
+n|şifre|باسورد|bassword
+n|yol|طريق|Tareek
+n|trafik|زحمة|zo7ma
+n|sorun|مشكلة|mushkela
+n|fikir|فكرة|fekra
+n|hediye|هدية|hediyya
+n|ağrı|وجع|waga3
+n|ateş (hastalık)|حمى|7omma
+t|bu gece|الليلة|el-leila
+t|geceleyin|بالليل|bel-leil
+t|yarın sabah|بكرة الصبح|bokra eS-Sob7
+t|dün gece|إمبارح بالليل|embare7 bel-leil
+t|geçen ay|الشهر اللي فات|esh-shahr elly faat
+t|gelecek yıl|السنة الجاية|es-sana el-gaaya
+t|bu yıl|السنة دي|es-sana dee
+t|geçen yıl|السنة اللي فاتت|es-sana elly faatit
+t|pazar günü|يوم الأحد|yoom el-a7ad
+t|salı günü|يوم التلات|yoom el-talaat
+t|çarşamba günü|يوم الأربع|yoom el-arba3
+t|perşembe günü|يوم الخميس|yoom el-khamees
+t|cumartesi günü|يوم السبت|yoom es-sabt
+t|hafta sonu|آخر الأسبوع|aakher el-esboo3
+t|iki saat sonra|بعد ساعتين|ba3d sa3teen
+t|yarım saat sonra|بعد نص ساعة|ba3d noSS saa3a
+t|üç gün sonra|بعد تلات أيام|ba3d talat ayyaam
+t|her sabah|كل صباح|kol Sabaa7
+t|her akşam|كل ليلة|kol leila
+t|her hafta|كل أسبوع|kol esboo3
+t|her ay|كل شهر|kol shahr
+t|genellikle|عادةً|3aadatan
+t|daima|دايماً|daayman
+t|asla|أبداً|abadan
+t|sabah erkenden|بدري الصبح|badry eS-Sob7
+t|hemen şimdi|دلوقتي حالاً|dilwa2ty 7aalan
+t|yakında|قريب|2areeb
+t|saat üçte|الساعة تلاتة|es-saa3a talaata
+a|iyi|كويس|kwayyes
+a|kötü|وحش|wesh
+a|çok iyi|كويس جداً|kwayyes giddan
+a|kolayca|بسهولة|be-suhoola
+a|zor da olsa|بصعوبة|be-Sa3ooba
+a|yüksek sesle|بصوت عالي|be-Soot 3aaly
+a|sessizce|بهدوء|be-hodoo2
+a|sadece|بس|bass
+a|hepsi|كله|kolloh
+a|yarım|نص|noSS
+a|doğru|صح|Se77
+a|yanlış|غلط|ghalaT
+a|çok fazla|أوي|awy
+a|ücretsiz|ببلاش|be-balaash
+a|sürekli|على طول|3ala Tool
+a|zamanında|في الميعاد|fel-mi3aad
+a|yavaş yavaş|شوية شوية|shweyya shweyya
+a|tam olarak|بالظبط|bez-zabT
+a|belki|يمكن|yemken
+a|kesinlikle|أكيد|akeed
+a|bir de / ayrıca|كمان|kamaan
