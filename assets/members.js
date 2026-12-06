@@ -38,10 +38,15 @@
     b.hidden = false;
     if (ST.user) {
       const nm = (ST.prof && ST.prof.name) || ST.user.displayName || ST.user.email || '?';
-      b.innerHTML = avatar(nm, myPhoto(), isAdmin() ? 'adm' : '');
+      b.className = 'tbtn acct-me';
+      b.innerHTML = avatar(nm, myPhoto(), isAdmin() ? 'adm' : '') + '<span class="acct-t">' + esc(String(nm).trim().split(/s+/)[0]) + '</span>';
       b.title = nm + (isAdmin() ? ' (Admin)' : ST.role === 'pending' ? ' (onay bekliyor)' : '');
       b.href = '#/hesabim';
-    } else { b.innerHTML = ic('user'); b.title = 'Giriş yap / Üye ol'; b.href = '#/giris'; }
+    } else {
+      b.className = 'tbtn acct-in';
+      b.innerHTML = ic('user') + '<span class="acct-t"><span class="acct-long">Giriş yap</span><span class="acct-short">Giriş</span></span>';
+      b.title = 'Giriş yap / Üye ol'; b.href = '#/giris';
+    }
   }
   // Profil fotoğrafı (yoksa baş harf) / Profile photo (initial as fallback)
   const avatar = (name, photo, cls) => `<span class="avatar${cls ? ' ' + cls : ''}">${photo ? `<img src="${esc(photo)}" alt="">` : esc(String(name || '?').trim().charAt(0).toLocaleUpperCase('tr'))}</span>`;
@@ -176,6 +181,24 @@
     </div>`;
   };
 
+  // Şifre alanı: gözlü göster/gizle düğmesiyle / Password field with a show-hide eye
+  const EYE = '<svg class="i eye-on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  const pwField = (label, name, auto, ph) => `<label>${label}<span class="pw-wrap"><input name="${name}" type="password" required minlength="6" autocomplete="${auto}" placeholder="${ph || 'En az 6 karakter'}"><button type="button" class="pw-eye" aria-label="Şifreyi göster" aria-pressed="false" title="Şifreyi göster / gizle">${EYE}</button></span></label>`;
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('.pw-eye');
+    if (!b) return;
+    const inp = b.parentNode.querySelector('input'), show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    b.classList.toggle('on', show); b.setAttribute('aria-pressed', show ? 'true' : 'false');
+    b.setAttribute('aria-label', show ? 'Şifreyi gizle' : 'Şifreyi göster');
+  });
+  // Hesabım: şifre değiştir / şifre belirle / Account: change or set password
+  const hasPw = () => ST.user.providerData.some(pd => pd.providerId === 'password');
+  const pwBlock = () => `<form id="pwForm" class="auth-form pw-form" style="margin-top:16px"><b>🔑 ${hasPw() ? 'Şifreyi değiştir' : 'Şifre belirle'}</b>
+          ${hasPw() ? pwField('Şu anki şifre', 'cur', 'current-password', 'Şu anki şifren') : '<p class="hint">Google ile giriş yapıyorsun. Buradan e-posta ve şifreyle de girebilmek için bir şifre belirle.</p>'}
+          ${pwField('Yeni şifre', 'np1', 'new-password')}${pwField('Yeni şifre (tekrar)', 'np2', 'new-password', 'Yeni şifreyi tekrar yaz')}
+          <button class="btn ghost sm" type="submit">${hasPw() ? 'Şifreyi değiştir' : 'Şifreyi belirle'}</button><div id="pwMsg"></div></form>`;
+
   // ── Giriş / Kayıt / Login and sign-up ──
   ROUTES.giris = function (a, q) {
     if (ST.user) { go('#/hesabim'); return; }
@@ -188,7 +211,7 @@
         <form id="aForm" class="auth-form">
           ${tab === 'kayit' ? '<label>Ad Soyad<input name="name" required autocomplete="name" placeholder="Adın ve soyadın"></label>' : ''}
           <label>E-posta<input name="email" type="email" required autocomplete="email" placeholder="ornek@mail.com"></label>
-          <label>Şifre<input name="pass" type="password" required minlength="6" autocomplete="${tab === 'kayit' ? 'new-password' : 'current-password'}" placeholder="En az 6 karakter"></label>
+          ${pwField('Şifre', 'pass', tab === 'kayit' ? 'new-password' : 'current-password')}
           <button class="btn pri" type="submit">${tab === 'kayit' ? 'Üye ol' : 'Giriş yap'}</button>
           ${tab === 'giris' ? '<button type="button" class="linkbtn" id="forgot">Şifremi unuttum</button>' : '<p class="hint">Üyeliğin yönetici onayından sonra aktif olur. Onaylanınca kartlar, testler ve alıştırmalar açılır.</p>'}
         </form><div id="aMsg"></div></div>`;
@@ -235,7 +258,7 @@
     view.innerHTML = pageHead('Hesabım', '') + `<div class="grid g2" style="align-items:start">
       <div class="card pad"><div style="display:flex;gap:14px;align-items:center"><label class="av-edit" title="Fotoğraf ekle / değiştir">${avatar(p.name || ST.user.email, myPhoto(), 'big' + (isAdmin() ? ' adm' : ''))}<span class="av-cam">📷</span><input type="file" id="phIn" accept="image/*" hidden></label><div><b style="font-size:19px">${esc(p.name || ST.user.displayName || '')}</b><div style="color:var(--muted)">${esc(ST.user.email || '')}</div><span class="pill" style="--pc:${badge[1]}">${badge[0]}</span></div></div>
         <div class="av-acts"><label class="btn ghost sm" for="phIn">📷 ${myPhoto() ? 'Fotoğrafı değiştir' : 'Fotoğraf ekle'}</label>${p.photo ? '<button class="btn ghost sm" id="phDel" type="button">Fotoğrafı kaldır</button>' : ''}</div>
-        <form id="nmForm" class="auth-form" style="margin-top:16px"><label>Görünen ad<input name="name" value="${esc(p.name || '')}" required></label><button class="btn ghost sm" type="submit">Adı kaydet</button></form>
+        <form id="nmForm" class="auth-form" style="margin-top:16px"><label>Görünen ad<input name="name" value="${esc(p.name || '')}" required></label><button class="btn ghost sm" type="submit">Adı kaydet</button></form>${pwBlock()}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${isAdmin() ? `<a class="btn gold" href="#/admin">${ic('shield')} Yönetim paneli</a>` : ''}<button class="btn ghost" id="outBtn">${ic('out')} Çıkış yap</button></div></div>
       <div class="card pad"><span class="tag">İlerlemem ${isMember() ? '· ☁️ buluta kaydediliyor' : ''}</span><div style="font-size:26px;font-weight:900;margin-top:6px">Seviye ${l} · ${esc(A.lvlName(l))}</div><div style="color:var(--muted)">${x.total} XP · bugün ${x.n} XP</div>
         ${ST.role === 'pending' ? '<div class="note" style="margin-top:12px">⏳ Üyeliğin yönetici onayı bekliyor. Onaylanınca kartlar, testler ve alıştırmalar açılacak.</div>' : ''}
@@ -251,6 +274,24 @@
     if ($('#phDel')) $('#phDel').onclick = async () => {
       if (!confirm('Profil fotoğrafı kaldırılsın mı?')) return;
       try { await meRef().update({ photo: firebase.firestore.FieldValue.delete() }); toast('Fotoğraf kaldırıldı'); } catch (e) { toast(errTr(e)); }
+    };
+    $('#pwForm').onsubmit = async ev => {
+      ev.preventDefault();
+      const f = new FormData(ev.target), np1 = String(f.get('np1')), np2 = String(f.get('np2')), cur = String(f.get('cur') || '');
+      const pm = (t, ok) => { $('#pwMsg').innerHTML = `<div class="fb ${ok ? 'right' : 'wrong'}" style="margin-top:10px">${esc(t)}</div>`; };
+      if (np1.length < 6) return pm('Yeni şifre en az 6 karakter olmalı.');
+      if (np1 !== np2) return pm('Yeni şifreler aynı değil.');
+      if (hasPw() && np1 === cur) return pm('Yeni şifre şu anki şifreyle aynı olamaz.');
+      const btn = $('button[type=submit]', ev.target); btn.disabled = true;
+      const had = hasPw();
+      try {
+        const cred = firebase.auth.EmailAuthProvider;
+        if (had) { await ST.user.reauthenticateWithCredential(cred.credential(ST.user.email, cur)); await ST.user.updatePassword(np1); }
+        else await ST.user.linkWithCredential(cred.credential(ST.user.email, np1));
+        ev.target.reset(); pm(had ? 'Şifren değişti.' : 'Şifren belirlendi. Artık e-posta ve şifreyle de girebilirsin.', true); btn.disabled = false;
+      } catch (e) {
+        pm(/requires-recent-login/.test(e.code || '') ? 'Güvenlik için çıkış yapıp tekrar giriş yap, sonra yeniden dene.' : errTr(e)); btn.disabled = false;
+      }
     };
     $('#nmForm').onsubmit = async ev => {
       ev.preventDefault();

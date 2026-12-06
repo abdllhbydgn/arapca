@@ -489,6 +489,15 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(124, 92, 255, 
 .avatar.adm { background: linear-gradient(135deg, #FFB020, #F97316); }
 .avatar.big { width: 58px; height: 58px; font-size: 26px; flex-shrink: 0; }
 #acctBtn { text-decoration: none; }
+/* Giriş düğmesi: yazılı turuncu hap / Login button: labeled orange pill */
+.tbtn.acct-in, .tbtn.acct-me { width: auto; padding: 0 16px 0 12px; gap: 8px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.tbtn.acct-in { background: linear-gradient(135deg, #FF9A3D, #F97316); border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(249, 115, 22, .32); }
+.tbtn.acct-in:hover { color: #fff; border-color: transparent; filter: brightness(1.06); transform: translateY(-1px); }
+.tbtn.acct-in .i { width: 18px; height: 18px; }
+.acct-short { display: none; }
+@media (max-width: 480px) { .acct-long { display: none; } .acct-short { display: inline; } .tbtn.acct-in { padding: 0 11px 0 9px; gap: 5px; } }
+.tbtn.acct-me { padding: 0 14px 0 6px; color: var(--ink); }
+@media (max-width: 560px) { .tbtn.acct-in { padding: 0 12px 0 10px; gap: 6px; font-size: 13px; } .tbtn.acct-me .acct-t { display: none; } .tbtn.acct-me { padding: 0 6px; } }
 .lockb { margin-left: auto; font-size: 12px; opacity: .8; }
 .auth-card { max-width: 460px; margin: 10px auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg2); border-radius: 12px; padding: 4px; }
@@ -771,3 +780,15 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(124, 92, 255, 
   .ck b { font-size: 16px; }
   .ck-date { display: none; }
 }
+
+/* Şifre alanı: göster/gizle gözü / Password field eye toggle */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { width: 100%; padding-right: 48px; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; border-radius: 10px; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.pw-eye:hover { color: var(--gold); background: var(--gold-soft); }
+.pw-eye .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-eye .eye-off { display: none; }
+.pw-eye.on .eye-on { display: none; }
+.pw-eye.on .eye-off { display: block; }
+.pw-eye.on { color: var(--gold); }
+.pw-form { border-top: 1px solid var(--line); padding-top: 16px; }

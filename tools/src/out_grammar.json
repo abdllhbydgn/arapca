@@ -3610,6 +3610,1210 @@
      ]
     }
    ]
+  },
+  {
+   "id": "sikluk-zaman-zarflari",
+   "title": "Sıklık ve zaman zarfları",
+   "emoji": "🕒",
+   "summary": "her zaman, bazen, nadiren, asla; geçen / bu / gelecek hafta-ay-yıl",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Bir işin ne sıklıkla yapıldığını söylemek için bu kalıpları kullanırsın. Fiilin önüne ya da cümlenin başına gelirler."
+    },
+    {
+     "type": "table",
+     "title": "Ne sıklıkla?",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "her zaman",
+       "على طول / دايما / كل شوية",
+       "3aala tool / dayman / kol shewayah",
+       "'ala tûl / dâyman / kol şuvayya"
+      ],
+      [
+       "bazen",
+       "أوقات / ساعات",
+       "auw'at / sa3at",
+       "'avkât / sâ'ât"
+      ],
+      [
+       "zaman zaman",
+       "من وقت للتاني",
+       "men wa't le el tany",
+       "min vakt lit-târni"
+      ],
+      [
+       "nadiren",
+       "كل فين وفين / نادرا",
+       "kol feen we feen / naderan",
+       "kol fên ve fên / nâdiran"
+      ],
+      [
+       "asla",
+       "عمري (ما + fiil)",
+       "3omry (ma + verb)",
+       "'umri (ma + fiil)"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "“Asla” demek için عمري ‘omri’den sonra ما ma ve fiil gelir."
+    },
+    {
+     "type": "table",
+     "title": "Geçen / bu / gelecek",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "geçen hafta",
+       "الاسبوع الي فات",
+       "el osboo3 elly fat",
+       "el usbû' illi fât"
+      ],
+      [
+       "bu hafta",
+       "الاسبوع ده",
+       "el osboo3 dah",
+       "el usbû' da"
+      ],
+      [
+       "gelecek hafta",
+       "الاسبوع الي جاي",
+       "el osboo3 elly gai",
+       "el usbû' illi gâyy"
+      ],
+      [
+       "geçen ay",
+       "الشهر الي فات",
+       "el shahr elly fat",
+       "eş-şehr illi fât"
+      ],
+      [
+       "bu ay",
+       "الشهر ده",
+       "el shahr dah",
+       "eş-şehr da"
+      ],
+      [
+       "gelecek ay",
+       "الشهر الي جاي",
+       "el shahr elly gai",
+       "eş-şehr illi gâyy"
+      ],
+      [
+       "geçen yıl",
+       "السنة الي فاتت",
+       "el sanah elly fatet",
+       "es-sene illi fâtit"
+      ],
+      [
+       "bu yıl",
+       "السنة دي",
+       "el sanah deh",
+       "es-sene di"
+      ],
+      [
+       "gelecek yıl",
+       "السنة الي جاية",
+       "el sanah elly gayah",
+       "es-sene illi gâya"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Hafta ve ay eril: الي فات / الي جاي ve ده. Yıl (سنة) dişil: الي فاتت / الي جاية ve دي."
+    }
+   ]
+  },
+  {
+   "id": "inn-baglaci",
+   "title": "“…diye / …ki” bağlacı (إن)",
+   "emoji": "🔗",
+   "summary": "düşünce ve his cümlelerinde: sanıyordum ki, hissediyorum ki",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "إن inn, düşünce, inanç ve his bildiren fiillerden sonra gelen “…ki, …diye” bağlacıdır (sandım, bildim, hissediyorum gibi). Arkasına ya ek zamir eklenir ya da ayrı zamir gelir."
+    },
+    {
+     "type": "table",
+     "title": "İn + zamir",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "ki ben",
+       "إني",
+       "inny",
+       "inni"
+      ],
+      [
+       "ki sen (e)",
+       "إنك",
+       "innak",
+       "innak"
+      ],
+      [
+       "ki sen (k)",
+       "إنِك",
+       "innik",
+       "innik"
+      ],
+      [
+       "ki o (e)",
+       "إنه",
+       "innoh / inno",
+       "innuh"
+      ],
+      [
+       "ki o (k)",
+       "إنها",
+       "innha",
+       "innhâ"
+      ],
+      [
+       "ki biz",
+       "إننا",
+       "innina",
+       "innina"
+      ],
+      [
+       "ki onlar",
+       "إنهم",
+       "innhom",
+       "innuhum"
+      ],
+      [
+       "ki siz",
+       "إنكم",
+       "innkom / innko",
+       "innukum"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Aynı anlamı ayrı zamirle de söyleyebilirsin: إن أنا in ana, إن إنت in enta, إن إنتي in enty, إن هو in huwa, إن هي in heya, إن هما in huma."
+    },
+    {
+     "type": "table",
+     "title": "Örnek cümleler",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Güçlü olduğumu sanıyordum.",
+       "أنا كنت فاكر إني قوي",
+       "ana kont fakir inny qawuy / in ana qawuy",
+       "ana kunt fâkir inni 2awi"
+      ],
+      [
+       "Senin vardığını sandım.",
+       "أنا افتكرت إنك وصلت",
+       "ana iftakart inak weselt / in enta wasalt",
+       "ana iftakart innak wisilt"
+      ],
+      [
+       "Senin başaracağını düşünüyorum. (k)",
+       "أنا أظن إنك هتنجحي",
+       "ana azon / a3taqid inik hatenga7y",
+       "ana azunn innik hatingaḥi"
+      ],
+      [
+       "Onun hasta olduğunu hissediyorum.",
+       "أنا حاسس إنه تعبان",
+       "ana 7asis inoh ta3ban / in huwa ta3ban",
+       "ana ḥâsis innuh ta'bân"
+      ],
+      [
+       "Onun üzgün olduğunu hissediyorum. (k)",
+       "أنا حاسس إنها زعلانة",
+       "ana 7asis inha za3lanah / in heya za3lanah",
+       "ana ḥâsis innhâ za'lâna"
+      ],
+      [
+       "Şaka yaptıklarını sandım.",
+       "أنا افتكرت إنهم كانوا بيهزروا",
+       "ana iftakart inhom kano beyhazzaro",
+       "ana iftakart innuhum kânu bihazzaru"
+      ],
+      [
+       "Yalan söylediğinizi biliyordum.",
+       "أنا كنت عارف إنكم بتكدبوا",
+       "ana kont 3arif innkom betekdebo / in huma betekdebo",
+       "ana kunt 'ârif innukum bitikdibu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duygular",
+   "title": "Duygular: ben … hissediyorum",
+   "emoji": "😊",
+   "summary": "mutlu, yorgun, kızgın, stresli… duygu kelimeleri ve üç kalıp",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Duyguyu söylemenin üç yolu var. Birincisi en kısası: ana + duygu. İkincisi “hissediyorum ki”: ana 7asis + in + duygu. Üçüncüsü “… ile hissediyorum”: ana 7asis + be + duygu."
+    },
+    {
+     "type": "table",
+     "title": "Üç kalıp",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "ana + duygu",
+       "أنا جعان",
+       "ana ga3an",
+       "ana ga'ân"
+      ],
+      [
+       "ana 7asis + in + duygu",
+       "أنا حاسس إني تعبان / إن أنا جعان",
+       "ana 7asis inny ta3ban / in ana ga3an",
+       "ana ḥâsis inni ta'bân"
+      ],
+      [
+       "ana 7asis + be + duygu",
+       "أنا حاسس بسخونة",
+       "ana 7asis be sokhoonah",
+       "ana ḥâsis bi suhûna"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Erkek konuşan -an sonlu halini kullanır (جعان). Kadın sonuna -a ekler (جعانة)."
+    },
+    {
+     "type": "table",
+     "title": "Olumlu duygular",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "mutluyum",
+       "أنا مبسوط / فرحان",
+       "ana mabsoot / far7an",
+       "ana mebsût / farḥân"
+      ],
+      [
+       "sevinçten uçuyorum",
+       "أنا طاير من الفرحة",
+       "ana tayer men el far7ah",
+       "ana tâyir min el-farḥa"
+      ],
+      [
+       "rahatım",
+       "أنا مرتاح",
+       "ana mirta7",
+       "ana mirtâḥ"
+      ],
+      [
+       "iyimserim",
+       "أنا متفائل",
+       "ana metfa'el",
+       "ana mitfâ'il"
+      ],
+      [
+       "şaşırdım (olumlu)",
+       "أنا متفاجئ / اتفاجئت",
+       "ana metfage' / itfage't",
+       "ana mitfâgi' / itfâgi't"
+      ],
+      [
+       "şaşırdım (tuhaf)",
+       "أنا مستغرب",
+       "ana mistaghrab",
+       "ana mistaġrib"
+      ],
+      [
+       "heyecanlıyım",
+       "أنا متحمس",
+       "ana met7ammis",
+       "ana mitḥammis"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Olumsuz duygular",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "üzgünüm / canım sıkkın",
+       "أنا متضايق / مخنوق / قرفان",
+       "ana metdaye' / mkhno' / 'arfaan",
+       "ana mitdâyi' / mehnû' / 'arfân"
+      ],
+      [
+       "endişeliyim",
+       "أنا قلقان",
+       "ana 'al'an",
+       "ana 'al'ân"
+      ],
+      [
+       "korkuyorum",
+       "أنا خايف / مرعوب",
+       "ana khayif / mar3oob",
+       "ana hâyif / mar'ûb"
+      ],
+      [
+       "hayal kırıklığındayım",
+       "أنا محبط",
+       "ana mo7bat",
+       "ana muḥbat"
+      ],
+      [
+       "sıkıldım",
+       "أنا زهقان",
+       "ana zaha'an",
+       "ana zahqân"
+      ],
+      [
+       "tembelim",
+       "أنا كسلان / مكسل",
+       "ana kaslan / mikassil",
+       "ana kaslân / mikassil"
+      ],
+      [
+       "yorgunum",
+       "أنا تعبان",
+       "ana ta3ban",
+       "ana ta'bân"
+      ],
+      [
+       "hastayım",
+       "أنا تعبان / عيان",
+       "ana ta3ban / 3ayaan",
+       "ana ta'bân / 'ayyân"
+      ],
+      [
+       "stresliyim",
+       "أنا مضغوط",
+       "ana madghoot",
+       "ana madġût"
+      ],
+      [
+       "kızgınım",
+       "أنا متعصب",
+       "ana mit3assab",
+       "ana mit'assab"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ikilik-zaman-birimleri",
+   "title": "İkilik (-een) ve zaman birimleri",
+   "emoji": "2️⃣",
+   "summary": "iki tane için kelimenin sonuna ين eklenir; 3 ve üstü çoğuldur",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Arapçada “iki tane” için ayrı bir biçim vardır: kelimenin sonuna ين -een eklenir (يوم → يومين). Üç ve üstü için çoğul kullanılır. Zaman birimlerinde en çok gerekir."
+    },
+    {
+     "type": "table",
+     "title": "Tekil, ikil ve çoğul",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "saniye",
+       "ثانية",
+       "thanyah",
+       "sâniya"
+      ],
+      [
+       "2 saniye",
+       "ثانيتين",
+       "thanytenn",
+       "sânyetên"
+      ],
+      [
+       "3 saniye",
+       "ثواني",
+       "thawany",
+       "sawâni"
+      ],
+      [
+       "an",
+       "لحظة",
+       "la7zah",
+       "laḥza"
+      ],
+      [
+       "2 an",
+       "لحظتين",
+       "la7zteen",
+       "laḥztên"
+      ],
+      [
+       "3 an",
+       "لحظات",
+       "la7azat",
+       "laḥazât"
+      ],
+      [
+       "dakika",
+       "دقيقة",
+       "de2eeah",
+       "di'îqa"
+      ],
+      [
+       "2 dakika",
+       "دقيقتين",
+       "de2eteen",
+       "di'îqtên"
+      ],
+      [
+       "3 dakika",
+       "دقايق",
+       "da2aye2",
+       "da'âyi'"
+      ],
+      [
+       "saat",
+       "ساعة",
+       "sa3ah",
+       "sâ'a"
+      ],
+      [
+       "2 saat",
+       "ساعتين",
+       "sa3tenn",
+       "sâ'tên"
+      ],
+      [
+       "3 saat",
+       "ساعات",
+       "sa3aat",
+       "sâ'ât"
+      ],
+      [
+       "gün",
+       "يوم",
+       "youm",
+       "yôm"
+      ],
+      [
+       "2 gün",
+       "يومين",
+       "youmeen",
+       "yômên"
+      ],
+      [
+       "3 gün",
+       "ايام",
+       "ayaam",
+       "eyyâm"
+      ],
+      [
+       "hafta",
+       "اسبوع",
+       "osboo3",
+       "usbû'"
+      ],
+      [
+       "2 hafta",
+       "اسبوعين",
+       "osboo3een",
+       "usbû'ên"
+      ],
+      [
+       "3 hafta",
+       "اسابيع",
+       "asabee3",
+       "asâbî'"
+      ],
+      [
+       "ay",
+       "شهر",
+       "shahr",
+       "şehr"
+      ],
+      [
+       "2 ay",
+       "شهرين",
+       "shahreen",
+       "şehrên"
+      ],
+      [
+       "3 ay",
+       "شهور",
+       "shohoor",
+       "şuhûr"
+      ],
+      [
+       "yıl",
+       "سنة",
+       "sanah",
+       "sana"
+      ],
+      [
+       "2 yıl",
+       "سنتين",
+       "sanateen",
+       "santên"
+      ],
+      [
+       "3 yıl",
+       "سنين",
+       "seneen",
+       "sinîn"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aitlik-beta3",
+   "title": "Aitlik: iyelik ekleri ve بتاع",
+   "emoji": "🏠",
+   "summary": "evim, çantam; bu çanta benim; Ahmed’in bilgisayarı",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "İyelik ekleri ismin sonuna eklenir (شنطة → شنطتي çantam). Bir şeyin kime ait olduğunu söylemek için ise بتاع beta3 kullanılır: eril isimle بتاع, dişil isimle بتاعت + ek."
+    },
+    {
+     "type": "table",
+     "title": "İyelik ekleri",
+     "head": [
+      "Türkçe",
+      "Ek",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "benim",
+       "ي",
+       "y",
+       "-i"
+      ],
+      [
+       "senin (e)",
+       "ك",
+       "k",
+       "-ak"
+      ],
+      [
+       "senin (k)",
+       "ك",
+       "k",
+       "-ek"
+      ],
+      [
+       "onun (e)",
+       "ه / و",
+       "h / o",
+       "-uh / -u"
+      ],
+      [
+       "onun (k)",
+       "ها",
+       "ha",
+       "-ha"
+      ],
+      [
+       "bizim",
+       "نا",
+       "na",
+       "-na"
+      ],
+      [
+       "onların",
+       "هم",
+       "hom",
+       "-hum"
+      ],
+      [
+       "sizin",
+       "كم / كو",
+       "kom / ko",
+       "-kum / -ku"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Örnek: ev ve çanta",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "evim",
+       "بيتي",
+       "beety",
+       "beyti"
+      ],
+      [
+       "evin (e)",
+       "بيتك",
+       "beetak",
+       "beytak"
+      ],
+      [
+       "evin (k)",
+       "بيتك",
+       "beetek",
+       "beytek"
+      ],
+      [
+       "onun evi (e)",
+       "بيته / بيتو",
+       "beetoh / beeto",
+       "beytuh / beytu"
+      ],
+      [
+       "onun evi (k)",
+       "بيتها",
+       "beetha",
+       "beytha"
+      ],
+      [
+       "bizim evimiz",
+       "بيتنا",
+       "beetna",
+       "beytna"
+      ],
+      [
+       "onların evi",
+       "بيتهم",
+       "beethom",
+       "beythum"
+      ],
+      [
+       "sizin eviniz",
+       "بيتكم / بيتكو",
+       "beetkom / beetko",
+       "beytkum / beytku"
+      ],
+      [
+       "çantam",
+       "شنطتي",
+       "shantety",
+       "şantati"
+      ],
+      [
+       "çantan (e)",
+       "شنطتك",
+       "shantetak",
+       "şantatak"
+      ],
+      [
+       "çantan (k)",
+       "شنطتك",
+       "shantetek",
+       "şantatek"
+      ],
+      [
+       "onun çantası (e)",
+       "شنطته / شنطتو",
+       "shantetoh / shanteto",
+       "şantatuh / şantatu"
+      ],
+      [
+       "onun çantası (k)",
+       "شنطتها",
+       "shantetha",
+       "şantatha"
+      ],
+      [
+       "bizim çantamız",
+       "شنطتنا",
+       "shantetna",
+       "şantatna"
+      ],
+      [
+       "onların çantası",
+       "شنطتهم",
+       "shantethom",
+       "şantathum"
+      ],
+      [
+       "sizin çantanız",
+       "شنطتكم / شنطتكو",
+       "shantetkom / shantetko",
+       "şantatkum"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Dişil isim: دي … بتاعت",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Bu araba benim.",
+       "العربية دي بتاعتي",
+       "el 3arabyah deh beta3ty",
+       "el-'arabiyya di bitâ'ti"
+      ],
+      [
+       "Bu çanta senin. (e)",
+       "الشنطة دي بتاعتَك",
+       "el shantah deh beta3tak",
+       "eş-şanta di bitâ'tak"
+      ],
+      [
+       "Bu para senin. (k)",
+       "الفلوس دي بتاعتِك",
+       "el floos deh beta3tek",
+       "el-flûs di bitâ'tek"
+      ],
+      [
+       "Bu fikir onun.",
+       "الفكرة دي بتاعته",
+       "el fikrah deh beta3toh",
+       "el-fikra di bitâ'tuh"
+      ],
+      [
+       "Bu sorun onun. (k)",
+       "المشكلة دي بتاعتها",
+       "el moshkelah deh beta3etha",
+       "el-muşkila di bitâ'itha"
+      ],
+      [
+       "Bu defter bizim.",
+       "الكراسة دي بتاعتنا",
+       "el kurrasah deh beta3tna",
+       "el-kurrâsa di bitâ'itna"
+      ],
+      [
+       "Bu mahalle onların.",
+       "المنطقة دي بتاعتهم",
+       "el mant2eah deh beta3thom",
+       "el-minṭaqa di bitâ'ithum"
+      ],
+      [
+       "Bu bardak sizin.",
+       "الكوباية دي بتاعتكم",
+       "el kobayah deh beta3tkom / beta3tko",
+       "el-kubbâya di bitâ'itkum"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Eril isim: ده … بتاع",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Bu ev benim.",
+       "البيت ده بتاعي",
+       "el beet dah beta3y",
+       "el-bêt da bitâ'i"
+      ],
+      [
+       "Bu telefon senin. (e)",
+       "الموبايل ده بتاعك",
+       "el mobayle dah beta3ak",
+       "el-mobâyl da bitâ'ak"
+      ],
+      [
+       "Bu kitap senin. (k)",
+       "الكتاب ده بتاعِك",
+       "el ketaab dah beta3ek",
+       "el-kitâb da bitâ'ek"
+      ],
+      [
+       "Bu kalem onun.",
+       "القلم ده بتاعه",
+       "el 2alam dah beta3oh",
+       "el-'alam da bitâ'uh"
+      ],
+      [
+       "Bu çözüm onun. (k)",
+       "الحل ده بتاعها",
+       "el 7all dah beta3ha",
+       "el-ḥall da bitâ'ha"
+      ],
+      [
+       "Bu defter bizim.",
+       "الكشكول ده بتاعنا",
+       "el kashkool dah beta3na",
+       "el-kaşkûl da bitâ'na"
+      ],
+      [
+       "Bu anahtar onların.",
+       "المفتاح ده بتاعهم",
+       "el mofta7 dah beta3hom",
+       "el-miftâḥ da bitâ'hum"
+      ],
+      [
+       "Bu fincan sizin.",
+       "الفنجان ده بتاعكم",
+       "el fingan dah beta3kom",
+       "el-fingân da bitâ'kum"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "“…’ın” (sahip + eşya) anlatırken iki yol vardır. Kısa yol: eşya + sahip (ده لابتوب أحمد). Uzun yol: بتاع / بتاعة ile (اللابتوب ده بتاع أحمد)."
+    },
+    {
+     "type": "table",
+     "title": "Ahmed’in eşyası",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Bu Ahmed’in bilgisayarı.",
+       "ده لابتوب أحمد",
+       "dah laptop Ahmed",
+       "da laptop Ahmed"
+      ],
+      [
+       "Bu bilgisayar Ahmed’in.",
+       "اللابتوب ده بتاع أحمد",
+       "el laptop dah beta3 Ahmed",
+       "el-laptop da bitâ' Ahmed"
+      ],
+      [
+       "Bu Ahmed’in çantası.",
+       "دي شنطة أحمد",
+       "deh shantet Ahmed",
+       "di şantit Ahmed"
+      ],
+      [
+       "Bu çanta Ahmed’in.",
+       "الشنطة دي بتاعة أحمد",
+       "el shantah deh beta3et Ahmed",
+       "eş-şanta di bitâ'it Ahmed"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Sahip sonda, eşya başta gelir: “bugünün ödevi” = ödev + bugün."
+    },
+    {
+     "type": "table",
+     "title": "Eşya + sahip sırası",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Bu bugünün ödevi.",
+       "ده واجب النهاردة",
+       "dah wagib inhardah",
+       "da wâgib en-nahârda"
+      ],
+      [
+       "Bu bugünün sınavı.",
+       "ده امتحان النهاردة",
+       "dah quiz / imti7an / ikhtibar inhardah",
+       "da imtiḥân en-nahârda"
+      ],
+      [
+       "Bu bugünün raporu.",
+       "ده تقرير النهاردة",
+       "dah taqreer inhardah",
+       "da ta'rîr en-nahârda"
+      ],
+      [
+       "Bu geçen seferin ödevi.",
+       "ده واجب المرة الي فاتت",
+       "dah wagib el marrah elly fatit",
+       "da wâgib el-marra illi fâtit"
+      ],
+      [
+       "Bu gelecek seferin dersi / konusu.",
+       "ده درس / موضوع المرة الي جاية",
+       "dah dars / 7isset / mawdoo3 el marrah elly gayah",
+       "da ders / mawdû' el-marra illi gâya"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saat-okuma",
+   "title": "Saat kaç? Saati söylemek",
+   "emoji": "⏰",
+   "summary": "الساعة كام؟ tam, buçuk, çeyrek, “…ya … var” kalıbı",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Soru: الساعة كام؟ el sa3ah kam? (Saat kaç?). Cevap: الساعة + sayı. Dakika için و we (ve), çeyrek için ربع rob3, buçuk için نص noss, yirmi için تلت telt (üçte bir) kullanılır."
+    },
+    {
+     "type": "tip",
+     "text": "Yarım saati geçince ileri saatten geri sayılır: “…ya … var” = الا ella. Örneğin 1:40 = ikiye yirmi var = الساعة اتنين الا تلت."
+    },
+    {
+     "type": "table",
+     "title": "1:00 – 2:00",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "1:00",
+       "الساعة واحدة",
+       "el sa3ah wa7dah",
+       "es-sâ'a wâḥda"
+      ],
+      [
+       "1:05",
+       "الساعة واحدة وخمسة",
+       "el sa3ah wa7dah we khamsah",
+       "es-sâ'a wâḥda ve hamsa"
+      ],
+      [
+       "1:10",
+       "الساعة واحدة وعشرة",
+       "el sa3ah wa7dah we 3asharah",
+       "es-sâ'a wâḥda ve 'ashara"
+      ],
+      [
+       "1:15",
+       "الساعة واحدة وربع",
+       "el sa3ah wa7dah we rob3",
+       "es-sâ'a wâḥda ve rub'"
+      ],
+      [
+       "1:20",
+       "الساعة واحدة وتلت",
+       "el sa3ah wa7dah we telt",
+       "es-sâ'a wâḥda ve telt"
+      ],
+      [
+       "1:25",
+       "واحدة ونص الا خمسة",
+       "wa7dah we noss ella khamsah",
+       "wâḥda ve nuss illa hamsa"
+      ],
+      [
+       "1:30",
+       "الساعة واحدة ونص",
+       "el sa3ah wa7dah we noss",
+       "es-sâ'a wâḥda ve nuss"
+      ],
+      [
+       "1:35",
+       "واحدة ونص وخمسة",
+       "wa7dah we noss we khamsah",
+       "wâḥda ve nuss ve hamsa"
+      ],
+      [
+       "1:40",
+       "الساعة اتنين الا تلت",
+       "el sa3ah etnein ella telt",
+       "es-sâ'a itnên illa telt"
+      ],
+      [
+       "1:45",
+       "اتنين الا ربع",
+       "etnein ella rob3",
+       "itnên illa rub'"
+      ],
+      [
+       "1:50",
+       "اتنين الا عشرة",
+       "etnein ella 3asharah",
+       "itnên illa 'ashara"
+      ],
+      [
+       "1:55",
+       "اتنين الا خمسة",
+       "etnein ella khamsah",
+       "itnên illa hamsa"
+      ],
+      [
+       "2:00",
+       "اتنين",
+       "etnein",
+       "itnên"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Günlük konuşmada “الساعة” demeden sadece واحدة ونص (bir buçuk) de denir."
+    }
+   ]
+  },
+  {
+   "id": "istisnalar",
+   "title": "İstisna kelimeleri: ماعدا, الا, بس, غير",
+   "emoji": "🚫",
+   "summary": "“…hariç”, “yalnız…”, “…dan başka” cümleleri",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "“…hariç, …dışında” demek için ماعدا ma3ada veya الا ella kullanılır. “Yalnız” için بس bass, “…dan başka” için غير gheer."
+    },
+    {
+     "type": "table",
+     "title": "Dört kalıp",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "Ahmed hariç herkes geldi.",
+       "كله جه ماعدا أحمد",
+       "kolloh geh ma3ada Ahmed",
+       "kullu gih ma'ada Ahmed"
+      ],
+      [
+       "Ahmed hariç herkes geldi.",
+       "كله جه الا أحمد",
+       "kolloh geh ella Ahmed",
+       "kullu gih illa Ahmed"
+      ],
+      [
+       "Yalnız Ahmed geldi.",
+       "أحمد بس الي جه",
+       "Ahmed bass elly geh",
+       "Ahmed bass illi gih"
+      ],
+      [
+       "Ahmed’den başka kimse gelmedi.",
+       "محدش جه غير أحمد",
+       "ma7adish geh gheer Ahmed",
+       "maḥaddiş gih ġêr Ahmed"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "Olumlu cümlede (herkes geldi) ماعدا ve الا kullanılır. Olumsuz cümlede (kimse gelmedi) غير gelir. بس “yalnız, sadece” anlamıdır."
+    }
+   ]
+  },
+  {
+   "id": "deyimler",
+   "title": "Günlük deyimler",
+   "emoji": "🗨️",
+   "summary": "imkânsız, Allah’a emanet, yol süresi, sakin ol, memnuniyetle",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Mısırlılar bu deyimleri sürekli kullanır. Kalıbı olduğu gibi öğren."
+    },
+    {
+     "type": "table",
+     "title": "Deyimler",
+     "head": [
+      "Türkçe",
+      "Arapça",
+      "Franko",
+      "Okunuş"
+     ],
+     "rows": [
+      [
+       "imkânsız (alaycı)",
+       "السنة الي جاية / في المشمش",
+       "el sanah elly gayah / fe el meshmesh",
+       "es-sana illi gâya / fil-meşmeş"
+      ],
+      [
+       "Allah’a bırak / Allah ne verirse",
+       "على الله",
+       "3ala Allah",
+       "'ala llâh"
+      ],
+      [
+       "yol süresi (varış zamanı)",
+       "مسافة السكة",
+       "masafet el sekkah",
+       "masâfet es-sikka"
+      ],
+      [
+       "sakin ol / yavaş ol",
+       "على مهلك / بالراحة",
+       "3ala mahlak / berra7ah",
+       "'ala mahlak / bir-râḥa"
+      ],
+      [
+       "memnuniyetle",
+       "من عينيا",
+       "men 3enayah",
+       "min 'ênayya"
+      ]
+     ]
+    },
+    {
+     "type": "tip",
+     "text": "السنة الي جاية “gelecek yıl” ve في المشمش “kayısı mevsiminde” demektir; ikisi de “asla olmaz” anlamında alaycı söylenir."
+    }
+   ]
   }
  ],
  "verbs": [
