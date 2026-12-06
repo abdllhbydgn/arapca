@@ -895,12 +895,10 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     view.innerHTML = pageHead('🧩 Cümle Kur', 'Üç adımda cümleni kur: kim, ne zaman, ne yapıyor. Site Mısır lehçesindeki doğru söyleyişi yazar ve okur.') +
       `<div class="card pad ck-out" id="ckOut"></div>
       <div class="card pad ck-card">
-        <div class="ck-sec"><b><span class="ck-n">1</span> Kim yapıyor?</b><div class="chips" id="ckP">${CK_PERS.map(x => `<button class="chip" data-p="${x.k}">${x.l}</button>`).join('')}</div></div>
-        <div class="ck-sec"><b><span class="ck-n">2</span> Ne zaman?</b><div class="chips" id="ckT">${CK_TENSE.map(x => { const s = tsplit(x[1]); return `<button class="chip ck-tc" data-t="${x[0]}"><span>${esc(s[0])}</span><small>${esc(s[1])}</small></button>`; }).join('')}</div></div>
-        <div class="ck-sec"><b><span class="ck-n">3</span> Ne yapıyor?</b>
-          <div class="chips" id="ckQV">${QUICKV.map(v => `<button class="chip" data-v="${esc(v.id)}">${esc(v.tr.split(/[\s\/]+/)[0])}</button>`).join('')}</div>
-          <input id="ckV" list="ckVL" class="ck-in" placeholder="Başka fiil: yazmaya başla ya da listeden seç" autocomplete="off" aria-label="Fiil"><datalist id="ckVL">${V.map(v => `<option value="${esc(v.tr)}">`).join('')}</datalist>
-          <div class="chips ck-mini"><button class="chip" id="ckNeg">🚫 Olumsuz yap <small>(yapmıyorum)</small></button><button class="chip" id="ckQs">❓ Soru yap <small>(yapıyor musun?)</small></button></div></div>
+        <div class="ck-row"><span class="ck-n">1</span><label for="ckPs">Kim yapıyor?</label><select id="ckPs" class="ck-sel">${CK_PERS.map(x => `<option value="${x.k}">${esc(x.l)}</option>`).join('')}</select></div>
+        <div class="ck-row"><span class="ck-n">2</span><label for="ckTs">Ne zaman?</label><select id="ckTs" class="ck-sel">${CK_TENSE.map(x => { const s = tsplit(x[1]); return `<option value="${x[0]}">${esc(s[0] + (s[1] ? ' (' + s[1] + ')' : ''))}</option>`; }).join('')}</select></div>
+        <div class="ck-row"><span class="ck-n">3</span><label for="ckVs">Ne yapıyor?</label><select id="ckVs" class="ck-sel">${[...V].sort((x, y) => x.tr.localeCompare(y.tr, 'tr')).map(v => `<option value="${esc(v.id)}">${esc(v.tr)}</option>`).join('')}</select></div>
+        <div class="ck-row ck-tog"><span class="ck-n ck-opt">+</span><label>İstersen:</label><div class="chips"><button class="chip" id="ckNeg">🚫 Olumsuz yap <small>(yapmıyorum)</small></button><button class="chip" id="ckQs">❓ Soru yap <small>(yapıyor musun?)</small></button></div></div>
         <details class="ck-more"${moreOpen ? ' open' : ''}><summary>➕ Daha fazla ekle <small>(isteğe bağlı: ne, nerede, ne zaman…)</small></summary>
           <div class="ck-grid">
           <label>Ne? (nesne)<select id="ckO"><option value="">— yok —</option>${nl('n').map(x => `<option value="${x[0]}"${x[0] === st.o ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
@@ -966,10 +964,9 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     const draw = () => {
       $$('#ckP .chip').forEach(b => b.classList.toggle('on', b.dataset.p === st.p));
       $$('#ckT .chip').forEach(b => b.classList.toggle('on', b.dataset.t === st.t));
-      $$('#ckQV .chip').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
       $('#ckNeg').classList.toggle('on', st.neg); $('#ckQs').classList.toggle('on', st.qs);
       $('#ckOd').classList.toggle('on', st.od); $('#ckPd').classList.toggle('on', st.pd);
-      const vv = verb(); if (vv && document.activeElement !== $('#ckV')) $('#ckV').value = vv.tr;
+      const vv = verb(); $('#ckPs').value = st.p; $('#ckTs').value = st.t; if (vv) $('#ckVs').value = vv.id;
       // (adres çubuğu sabit kalır)
       const r = build(), out = $('#ckOut');
       if (r.err) { out.innerHTML = `<div class="ck-err">${esc(r.err)}</div>`; cur = []; return; }
@@ -983,15 +980,13 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
       $('#ckPlay').onclick = ev => speakPieces(cur, ev.currentTarget);
       $('#ckCopy').onclick = () => { try { navigator.clipboard.writeText(ar); toast('Kopyalandı'); } catch (e) {} };
     };
-    $('#ckP').onclick = ev => { const b = ev.target.closest('[data-p]'); if (b) { st.p = b.dataset.p; draw(); } };
-    $('#ckT').onclick = ev => { const b = ev.target.closest('[data-t]'); if (b) { st.t = b.dataset.t; draw(); } };
-    $('#ckQV').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { st.v = b.dataset.v; draw(); } };
     $('#ckNeg').onclick = () => { st.neg = !st.neg; draw(); };
     $('#ckQs').onclick = () => { st.qs = !st.qs; draw(); };
     $('#ckOd').onclick = () => { st.od = !st.od; draw(); };
     $('#ckPd').onclick = () => { st.pd = !st.pd; draw(); };
-    $('#ckV').oninput = ev => { const x = V.find(v => v.tr === ev.target.value.trim()) || V.find(v => v.tr.split(/[\s\/]+/)[0] === ev.target.value.trim()); if (x) { st.v = x.id; draw(); } };
-    $('#ckV').onchange = () => draw();
+    $('#ckPs').onchange = ev => { st.p = ev.target.value; draw(); };
+    $('#ckTs').onchange = ev => { st.t = ev.target.value; draw(); };
+    $('#ckVs').onchange = ev => { st.v = ev.target.value; draw(); };
     [['ckO', 'o'], ['ckPl', 'pl'], ['ckPP', 'pp'], ['ckTm', 'tm'], ['ckAd', 'ad'], ['ckQW', 'qw']].forEach(x => { $('#' + x[0]).onchange = ev => { st[x[1]] = ev.target.value; draw(); }; });
     draw();
   };
