@@ -976,7 +976,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
       cur = r.pcs;
       const qm = (st.qs || st.qw) ? '؟' : '';
       const ar = cur.map(x => x.ar).join(' ') + qm, fr = cur.map(x => x.fr).join(' ') + (qm ? '?' : ''), ok = FR_OK(cur.map(x => x.fr).join(' ')) + (qm ? '?' : '');
-      out.innerHTML = `<div class="ck-lab">Cümlen</div><div class="ar ck-ar">${esc(ar)}</div><div class="ok">${esc(ok)}</div><div class="fr">${esc(fr)}</div>
+      out.innerHTML = `<div class="ck-lab">Cümlen</div><div class="ck-help">👇 Aşağıdan 1, 2, 3 numaralı seçimleri yap. Cümle burada kendiliğinden değişir.</div><div class="ar ck-ar">${esc(ar)}</div><div class="ok">${esc(ok)}</div><div class="fr">${esc(fr)}</div>
         <div class="ck-tr">${esc(person().l)} · ${esc(vv ? vv.tr : '')} · ${esc((CK_TENSE.find(x => x[0] === st.t) || [])[1] || '')}${st.neg ? ' · olumsuz' : ''}${st.qs ? ' · soru' : ''}</div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gold" id="ckPlay">${ic('vol')} Dinle</button><button class="btn ghost" id="ckCopy">${ic('copy')} Kopyala</button></div>
         <div class="ck-pcs">${cur.map(x => `<button class="chip ck-pc" data-say="${esc(x.ar)}"><span class="ar">${esc(x.ar)}</span><small>${esc(FR_OK(x.fr))}</small></button>`).join('')}</div>`;
