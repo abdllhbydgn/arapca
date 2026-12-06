@@ -880,10 +880,10 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     ['now', 'Şu an (yapıyorum)'], ['habit', 'Genelde (yaparım)'], ['past', 'Geçmiş (yaptım)'], ['fut', 'Gelecek (yapacağım)'], ['imp', 'Emir (yap!)'],
     ['want', 'İstek (yapmak istiyorum)'], ['must', 'Gerek (yapmalıyım)'], ['can', 'Yapabilir (yapabilirim)']
   ];
-  const CK_QW = [['', '—'], ['فين', 'nerede? / nereye?'], ['إمتى', 'ne zaman?'], ['ليه', 'neden?'], ['إزاي', 'nasıl?'], ['إيه', 'ne?'], ['كام', 'kaç?'], ['مين', 'kim?']];
-  const CK_QWFR = { 'فين': 'feen', 'إمتى': 'emta', 'ليه': 'leh', 'إزاي': 'ezzay', 'إيه': 'eh', 'كام': 'kaam', 'مين': 'meen' };
-  const CK_PREP = [['', 'Yok (ör. gitmek, gelmek)'], ['في', 'içinde / -de'], ['من', '-den'], ['مع', 'ile (birlikte)'], ['على', 'üstünde / -e'], ['جنب', 'yanında'], ['قدام', 'önünde'], ['تحت', 'altında'], ['فوق', 'üstünde']];
-  const CK_PREPFR = { 'في': 'fee', 'من': 'min', 'مع': 'ma3a', 'على': '3ala', 'جنب': 'ganb', 'قدام': '2oddaam', 'تحت': 'ta7t', 'فوق': 'foo2' };
+  const CK_QW = [['', '—'], ['فين', 'nerede? / nereye?'], ['إمتى', 'ne zaman?'], ['ليه', 'neden?'], ['إزاي', 'nasıl?'], ['إيه', 'ne?'], ['كام', 'kaç?'], ['بكام', 'kaça? (fiyat)'], ['مين', 'kim?'], ['منين', 'nereden?'], ['أنهي', 'hangi?']];
+  const CK_QWFR = { 'فين': 'feen', 'إمتى': 'emta', 'ليه': 'leh', 'إزاي': 'ezzay', 'إيه': 'eh', 'كام': 'kaam', 'مين': 'meen', 'بكام': 'bekaam', 'منين': 'meneen', 'أنهي': 'anhy' };
+  const CK_PREP = [['', 'Yok (ör. gitmek, gelmek)'], ['في', 'içinde / -de'], ['من', '-den'], ['مع', 'ile (birlikte)'], ['على', 'üstünde / -e'], ['جنب', 'yanında'], ['قدام', 'önünde'], ['تحت', 'altında'], ['فوق', 'üstünde'], ['جوه', 'içeride'], ['برة', 'dışarıda'], ['بين', 'arasında'], ['قبل', 'önce / -den önce'], ['بعد', 'sonra / -den sonra'], ['عند', 'yanında / -de (bulunma)'], ['ورا', 'arkasında'], ['حوالين', 'etrafında'], ['لحد', '-e kadar']];
+  const CK_PREPFR = { 'في': 'fee', 'من': 'min', 'مع': 'ma3a', 'على': '3ala', 'جنب': 'ganb', 'قدام': '2oddaam', 'تحت': 'ta7t', 'فوق': 'foo2', 'جوه': 'goowwa', 'برة': 'barra', 'بين': 'been', 'قبل': '2abl', 'بعد': 'ba3d', 'عند': '3and', 'ورا': 'wara', 'حوالين': '7awaleen', 'لحد': 'le7add' };
   ROUTES.cumlekur = function (a, q) {
     const V = VB.verbs, N = VB.nouns;
     const st = { p: q.p || 's1', t: q.t || 'fut', v: q.v || (V.find(v => /^gitmek/.test(v.tr)) || V[0] || {}).id, neg: q.neg === '1', qs: q.qs === '1', qw: q.qw || '', o: q.o || '', od: q.od !== '0', pl: q.pl || '', pp: q.pp || '', pd: q.pd !== '0', ad: q.ad || '', tm: q.tm || '' };
