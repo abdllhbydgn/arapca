@@ -882,29 +882,37 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
   ];
   const CK_QW = [['', '—'], ['فين', 'nerede? / nereye?'], ['إمتى', 'ne zaman?'], ['ليه', 'neden?'], ['إزاي', 'nasıl?'], ['إيه', 'ne?'], ['كام', 'kaç?'], ['مين', 'kim?']];
   const CK_QWFR = { 'فين': 'feen', 'إمتى': 'emta', 'ليه': 'leh', 'إزاي': 'ezzay', 'إيه': 'eh', 'كام': 'kaam', 'مين': 'meen' };
-  const CK_PREP = [['', 'edatsız (gitmek, gelmek)'], ['في', 'içinde / -de'], ['من', '-den'], ['مع', 'ile (birlikte)'], ['على', 'üstünde / -e'], ['جنب', 'yanında'], ['قدام', 'önünde'], ['تحت', 'altında'], ['فوق', 'üstünde']];
+  const CK_PREP = [['', 'Yok (ör. gitmek, gelmek)'], ['في', 'içinde / -de'], ['من', '-den'], ['مع', 'ile (birlikte)'], ['على', 'üstünde / -e'], ['جنب', 'yanında'], ['قدام', 'önünde'], ['تحت', 'altında'], ['فوق', 'üstünde']];
   const CK_PREPFR = { 'في': 'fee', 'من': 'min', 'مع': 'ma3a', 'على': '3ala', 'جنب': 'ganb', 'قدام': '2oddaam', 'تحت': 'ta7t', 'فوق': 'foo2' };
   ROUTES.cumlekur = function (a, q) {
     const V = VB.verbs, N = VB.nouns;
     const st = { p: q.p || 's1', t: q.t || 'fut', v: q.v || (V.find(v => /^gitmek/.test(v.tr)) || V[0] || {}).id, neg: q.neg === '1', qs: q.qs === '1', qw: q.qw || '', o: q.o || '', od: q.od !== '0', pl: q.pl || '', pp: q.pp || '', pd: q.pd !== '0', ad: q.ad || '', tm: q.tm || '' };
     const opt = (list, cur, any) => (any ? `<option value="">${any}</option>` : '') + list.map(x => `<option value="${esc(x[0])}"${x[0] === cur ? ' selected' : ''}>${esc(x[1])}</option>`).join('');
     const nl = k => N.map((n, i) => [i, n]).filter(x => x[1].k === k).map(x => [String(x[0]), x[1].tr]);
-    view.innerHTML = pageHead('🧩 Cümle Kur', 'Kim, ne zaman, hangi fiil, nesne ve yer: seç, site doğru çekimleyip günlük Mısır lehçesinde cümleyi kursun ve seslendirsin.') +
-      `<div class="card pad ck-card">
-        <div class="ck-sec"><b>1. Kim?</b><div class="chips" id="ckP">${CK_PERS.map(x => `<button class="chip" data-p="${x.k}">${x.l}</button>`).join('')}</div></div>
-        <div class="ck-sec"><b>2. Ne zaman / nasıl?</b><div class="chips" id="ckT">${CK_TENSE.map(x => `<button class="chip" data-t="${x[0]}">${x[1]}</button>`).join('')}</div></div>
-        <div class="ck-sec"><b>3. Ne yapıyor?</b><input id="ckV" list="ckVL" class="ck-in" placeholder="Fiil yaz veya seç (gitmek, yazmak, beklemek…)" autocomplete="off"><datalist id="ckVL">${V.map(v => `<option value="${esc(v.tr)}">`).join('')}</datalist>
-          <div class="chips ck-mini"><button class="chip" id="ckNeg">Olumsuz (yapmıyorum)</button><button class="chip" id="ckQs">Soru (yapıyor musun?)</button></div></div>
-        <div class="ck-sec"><b>4. Eklemek istersen</b><div class="ck-grid">
-          <label>Nesne<select id="ckO"><option value="">—</option>${nl('n').map(x => `<option value="${x[0]}"${x[0] === st.o ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
-          <label>Yer<select id="ckPl"><option value="">—</option>${nl('p').map(x => `<option value="${x[0]}"${x[0] === st.pl ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
-          <label>Yer edatı<select id="ckPP">${opt(CK_PREP, st.pp)}</select></label>
-          <label>Ne zaman<select id="ckTm"><option value="">—</option>${nl('t').map(x => `<option value="${x[0]}"${x[0] === st.tm ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
-          <label>Nasıl / ne kadar<select id="ckAd"><option value="">—</option>${nl('a').map(x => `<option value="${x[0]}"${x[0] === st.ad ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+    const tsplit = s => { const m = String(s).match(/^(.*?)\s*\((.*)\)$/); return m ? [m[1], m[2]] : [s, '']; };
+    const QUICKV = ['gitmek', 'yemek', 'içmek', 'yazmak', 'almak', 'görmek', 'çalışmak', 'beklemek'].map(w => V.find(v => v.tr.split(/[\s\/]+/)[0] === w)).filter(Boolean);
+    const moreOpen = !!(st.o || st.pl || st.pp || st.tm || st.ad || st.qw);
+    view.innerHTML = pageHead('🧩 Cümle Kur', 'Üç adımda cümleni kur: kim, ne zaman, ne yapıyor. Site Mısır lehçesindeki doğru söyleyişi yazar ve okur.') +
+      `<div class="card pad ck-out" id="ckOut"></div>
+      <div class="card pad ck-card">
+        <div class="ck-sec"><b><span class="ck-n">1</span> Kim yapıyor?</b><div class="chips" id="ckP">${CK_PERS.map(x => `<button class="chip" data-p="${x.k}">${x.l}</button>`).join('')}</div></div>
+        <div class="ck-sec"><b><span class="ck-n">2</span> Ne zaman?</b><div class="chips" id="ckT">${CK_TENSE.map(x => { const s = tsplit(x[1]); return `<button class="chip ck-tc" data-t="${x[0]}"><span>${esc(s[0])}</span><small>${esc(s[1])}</small></button>`; }).join('')}</div></div>
+        <div class="ck-sec"><b><span class="ck-n">3</span> Ne yapıyor?</b>
+          <div class="chips" id="ckQV">${QUICKV.map(v => `<button class="chip" data-v="${esc(v.id)}">${esc(v.tr.split(/[\s\/]+/)[0])}</button>`).join('')}</div>
+          <input id="ckV" list="ckVL" class="ck-in" placeholder="Başka fiil: yazmaya başla ya da listeden seç" autocomplete="off" aria-label="Fiil"><datalist id="ckVL">${V.map(v => `<option value="${esc(v.tr)}">`).join('')}</datalist>
+          <div class="chips ck-mini"><button class="chip" id="ckNeg">🚫 Olumsuz yap <small>(yapmıyorum)</small></button><button class="chip" id="ckQs">❓ Soru yap <small>(yapıyor musun?)</small></button></div></div>
+        <details class="ck-more"${moreOpen ? ' open' : ''}><summary>➕ Daha fazla ekle <small>(isteğe bağlı: ne, nerede, ne zaman…)</small></summary>
+          <div class="ck-grid">
+          <label>Ne? (nesne)<select id="ckO"><option value="">— yok —</option>${nl('n').map(x => `<option value="${x[0]}"${x[0] === st.o ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+          <label>Nerede? (yer)<select id="ckPl"><option value="">— yok —</option>${nl('p').map(x => `<option value="${x[0]}"${x[0] === st.pl ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+          <label>Yer sözcüğü (-de, -den, ile…)<select id="ckPP">${opt(CK_PREP, st.pp)}</select></label>
+          <label>Ne zaman?<select id="ckTm"><option value="">— yok —</option>${nl('t').map(x => `<option value="${x[0]}"${x[0] === st.tm ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
+          <label>Nasıl? / ne kadar?<select id="ckAd"><option value="">— yok —</option>${nl('a').map(x => `<option value="${x[0]}"${x[0] === st.ad ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label>
           <label>Soru sözcüğü<select id="ckQW">${opt(CK_QW, st.qw)}</select></label></div>
-          <div class="chips ck-mini"><button class="chip" id="ckOd">Nesne belirli (el-)</button><button class="chip" id="ckPd">Yer belirli (el-)</button></div></div>
+          <div class="chips ck-mini"><button class="chip" id="ckOd">Nesne “o …” olsun (el-)</button><button class="chip" id="ckPd">Yer “o …” olsun (el-)</button></div>
+          <p class="ck-hint">el- Türkçedeki “o” gibidir: el-kitâb = o kitap. Seçili (koyu) ise eklenir.</p></details>
       </div>
-      <div class="card pad ck-out" id="ckOut"></div><p class="ck-note">Cümleler kurallara göre kurulur ve fiil çekimleri tablolardan gelir; seslendirme parça parça kayıtlı erkek sesle yapılır. Mısır günlük dilinde bazı cümleler farklı söylenebilir.</p>`;
+      <p class="ck-note">Cümleler kurallara göre kurulur ve fiil çekimleri tablolardan gelir; seslendirme parça parça kayıtlı erkek sesle yapılır. Mısır günlük dilinde bazı cümleler farklı söylenebilir.</p>`;
     const person = () => CK_PERS.find(x => x.k === st.p) || CK_PERS[2];
     const verb = () => V.find(v => v.id === st.v) || V[0];
     const piece = (ar, fr) => ({ ar: ar, fr: fr });
@@ -958,6 +966,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     const draw = () => {
       $$('#ckP .chip').forEach(b => b.classList.toggle('on', b.dataset.p === st.p));
       $$('#ckT .chip').forEach(b => b.classList.toggle('on', b.dataset.t === st.t));
+      $$('#ckQV .chip').forEach(b => b.classList.toggle('on', b.dataset.v === st.v));
       $('#ckNeg').classList.toggle('on', st.neg); $('#ckQs').classList.toggle('on', st.qs);
       $('#ckOd').classList.toggle('on', st.od); $('#ckPd').classList.toggle('on', st.pd);
       const vv = verb(); if (vv && document.activeElement !== $('#ckV')) $('#ckV').value = vv.tr;
@@ -967,7 +976,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
       cur = r.pcs;
       const qm = (st.qs || st.qw) ? '؟' : '';
       const ar = cur.map(x => x.ar).join(' ') + qm, fr = cur.map(x => x.fr).join(' ') + (qm ? '?' : ''), ok = FR_OK(cur.map(x => x.fr).join(' ')) + (qm ? '?' : '');
-      out.innerHTML = `<div class="ar ck-ar">${esc(ar)}</div><div class="ok">${esc(ok)}</div><div class="fr">${esc(fr)}</div>
+      out.innerHTML = `<div class="ck-lab">Cümlen</div><div class="ar ck-ar">${esc(ar)}</div><div class="ok">${esc(ok)}</div><div class="fr">${esc(fr)}</div>
         <div class="ck-tr">${esc(person().l)} · ${esc(vv ? vv.tr : '')} · ${esc((CK_TENSE.find(x => x[0] === st.t) || [])[1] || '')}${st.neg ? ' · olumsuz' : ''}${st.qs ? ' · soru' : ''}</div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gold" id="ckPlay">${ic('vol')} Dinle</button><button class="btn ghost" id="ckCopy">${ic('copy')} Kopyala</button></div>
         <div class="ck-pcs">${cur.map(x => `<button class="chip ck-pc" data-say="${esc(x.ar)}"><span class="ar">${esc(x.ar)}</span><small>${esc(FR_OK(x.fr))}</small></button>`).join('')}</div>`;
@@ -976,6 +985,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     };
     $('#ckP').onclick = ev => { const b = ev.target.closest('[data-p]'); if (b) { st.p = b.dataset.p; draw(); } };
     $('#ckT').onclick = ev => { const b = ev.target.closest('[data-t]'); if (b) { st.t = b.dataset.t; draw(); } };
+    $('#ckQV').onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { st.v = b.dataset.v; draw(); } };
     $('#ckNeg').onclick = () => { st.neg = !st.neg; draw(); };
     $('#ckQs').onclick = () => { st.qs = !st.qs; draw(); };
     $('#ckOd').onclick = () => { st.od = !st.od; draw(); };
