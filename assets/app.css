@@ -860,7 +860,7 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 .side .nav a, .side .brand b { color: #fff; }
 .side .brand b { color: #fff !important; }
 .foot, .foot .nscs-alt { background: var(--bg) !important; }
-.foot { border-top: 1px solid var(--line); }
+.foot { border-top: 1px solid #22c55e; }
 .foot, .foot p, .foot .foot-b, .foot h4, .foot a, .foot .foot-name, .foot .nscs-alt h5, .foot .nscs-alt a, .foot .nscs-alt a:hover { color: var(--ink); }
 .foot a:hover, .foot .foot-name:hover { color: #15803d; }
 .foot-b, .foot .foot-logos, .foot .nscs-alt { border-top-color: var(--line); }
