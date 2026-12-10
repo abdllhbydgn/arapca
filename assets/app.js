@@ -71,7 +71,7 @@
     c.className = 'confetti';
     c.width = innerWidth; c.height = innerHeight;
     document.body.appendChild(c);
-    const COLS = ['#FF5D73', '#FFB020', '#22C55E', '#2EC4F1', '#7C5CFF', '#FF5DA2', '#E9C46A'];
+    const COLS = ['#23d664', '#1fbe59', '#22C55E', '#1fbe59', '#23d564', '#23d664', '#22d263'];
     const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: COLS[Math.floor(Math.random() * COLS.length)] }));
     const t0 = performance.now();
     const step = now => {
@@ -289,7 +289,7 @@
     ['konusma', 'chat', 'Konuşma Rehberi', () => ((C.conv || {}).topics || []).length], ['gramer', 'gram', 'Gramer'], ['fiiller', 'verb', 'Fiiller', () => ((C.grammar || {}).verbs || []).length],
     ['h', 'Pratik'], ['alistirma', 'pen', 'Çalışma Defteri'], ['test', 'quiz', 'Test Çöz'], ['favoriler', 'star', 'Favorilerim', () => favs.size]
   ];
-  const NAV_COL = { '': '#FFB020', gunluk: '#FBBF24', fabrika: '#FF7A45', ceviri: '#2EC4F1', sozluk: '#E9C46A', kartlar: '#7C5CFF', alfabe: '#FF5D73', konusma: '#22C55E', gramer: '#C084FC', fiiller: '#FACC15', alistirma: '#38BDF8', test: '#FF5DA2', favoriler: '#FBBF24' };
+  const NAV_COL = { '': '#1fbe59', gunluk: '#1fbe59', fabrika: '#21cc60', ceviri: '#1fbe59', sozluk: '#22d263', kartlar: '#23d564', alfabe: '#23d664', konusma: '#22C55E', gramer: '#2cdd6d', fiiller: '#1eb856', alistirma: '#20c55c', test: '#23d664', favoriler: '#1fbe59' };
   function buildSideCard() {
     const s = store.get('streak', { n: 1 }), x = xpState(), l = lvlOf(x.total), a = lvlXP(l), b = lvlXP(l + 1);
     $('#sideCard').innerHTML = `<div class="lvl"><span class="lvl-b">Sv. ${l}</span><div><b>${esc(lvlName(l))}</b><small>${x.total} XP · sonraki seviyeye ${b - x.total} XP</small></div></div>
@@ -299,7 +299,7 @@
   function buildNav() {
     // Üyelik modülü menüyü süzebilir (kilit, yönetim bölümü) / The membership module may filter the menu (locks, admin section)
     const items = window.MASRI_NAV_FILTER ? window.MASRI_NAV_FILTER(NAV.slice()) : NAV;
-    $('#nav').innerHTML = items.map(n => n[0] === 'h' ? `<div class="nav-h">${n[1]}</div>` : `<a href="#/${n[0]}" data-r="${n[0]}" style="--nc:${NAV_COL[n[0]] || n[5] || '#E9C46A'}"><span class="ni">${ic(n[1])}</span><span>${n[2]}</span>${n[4] === 'lock' ? '<span class="lockb" title="Üyelere özel">🔒</span>' : n[3] ? `<span class="cnt">${n[3]()}</span>` : ''}</a>`).join('');
+    $('#nav').innerHTML = items.map(n => n[0] === 'h' ? `<div class="nav-h">${n[1]}</div>` : `<a href="#/${n[0]}" data-r="${n[0]}" style="--nc:${NAV_COL[n[0]] || n[5] || '#22d263'}"><span class="ni">${ic(n[1])}</span><span>${n[2]}</span>${n[4] === 'lock' ? '<span class="lockb" title="Üyelere özel">🔒</span>' : n[3] ? `<span class="cnt">${n[3]()}</span>` : ''}</a>`).join('');
     $('#bnav').innerHTML = [['', 'home', 'Ana'], ['sozluk', 'book', 'Sözlük'], ['kartlar', 'cards', 'Kartlar']].map(n => `<a href="#/${n[0]}" data-r="${n[0]}">${ic(n[1])}<span>${n[2]}</span></a>`).join('') + `<button id="bMore">${ic('more')}<span>Daha</span></button>`;
     buildSideCard();
   }
@@ -375,24 +375,24 @@
     const learned = Object.values(cards).filter(c => c.box >= 2).length;
     const due = dueCount();
     const mods = [
-      ['fabrika', '🧵', '#FBF1DA', 'Fabrika Dili', 'Konfeksiyon atölyesinin halk dili: makine, hat, kalite, vardiya'],
-      ['cumlekur', '🧩', '#FFF1E6', 'Cümle Kur', 'Kim, ne zaman, hangi fiil: kendi cümleni kur, doğru çekimle dinle'],
-      ['ortak', '🔗', '#E4EDF9', 'Ortak Kelimeler', 'Türkçeyle benzer ' + OR.words.length + ' kelime: ortak, Osmanlı, Batı, dikkat'],
-      ['ceviri', '🔁', '#DDF4F1', 'Çeviri', 'Türkçe ⇄ Mısır lehçesi, kelime kelime açıklamalı'],
-      ['sozluk', '📖', '#FBF1DA', 'Sözlük', E.length.toLocaleString('tr-TR') + ' kelime ve ifade'],
-      ['kartlar', '🃏', '#E8EEFB', 'Kelime Kartları', due ? due + ' kart tekrar bekliyor' : '3 kutu yöntemiyle ezberle'],
-      ['alfabe', '🔤', '#FDE7E7', 'Alfabe', '28 harf, Mısır telaffuzu ve örnek kelimeler'],
-      ['konusma', '💬', '#E3F6EA', 'Konuşma Rehberi', 'Günlük durumlar, diyaloglar ve kalıplar'],
-      ['gramer', '✍️', '#F1E8FB', 'Gramer', 'Zamirler, zamanlar, olumsuzluk ve daha fazlası'],
-      ['fiiller', '⚡', '#FFF3D6', 'Fiiller', 'Çekim tabloları ve örnekler'],
-      ['alistirma', '📝', '#E0F2FE', 'Çalışma Defteri', 'Etkileşimli alıştırmalar, anında kontrol'],
-      ['test', '🎯', '#FCE7F3', 'Test Çöz', 'Kendini dene: çoktan seçmeli ve dinleme']
+      ['fabrika', '🧵', '#dcf9e7', 'Fabrika Dili', 'Konfeksiyon atölyesinin halk dili: makine, hat, kalite, vardiya'],
+      ['cumlekur', '🧩', '#eafbf0', 'Cümle Kur', 'Kim, ne zaman, hangi fiil: kendi cümleni kur, doğru çekimle dinle'],
+      ['ortak', '🔗', '#e4f9ec', 'Ortak Kelimeler', 'Türkçeyle benzer ' + OR.words.length + ' kelime: ortak, Osmanlı, Batı, dikkat'],
+      ['ceviri', '🔁', '#ddf4e5', 'Çeviri', 'Türkçe ⇄ Mısır lehçesi, kelime kelime açıklamalı'],
+      ['sozluk', '📖', '#dcf9e7', 'Sözlük', E.length.toLocaleString('tr-TR') + ' kelime ve ifade'],
+      ['kartlar', '🃏', '#e8fbef', 'Kelime Kartları', due ? due + ' kart tekrar bekliyor' : '3 kutu yöntemiyle ezberle'],
+      ['alfabe', '🔤', '#e9fbf0', 'Alfabe', '28 harf, Mısır telaffuzu ve örnek kelimeler'],
+      ['konusma', '💬', '#e3f6ea', 'Konuşma Rehberi', 'Günlük durumlar, diyaloglar ve kalıplar'],
+      ['gramer', '✍️', '#e8fbef', 'Gramer', 'Zamirler, zamanlar, olumsuzluk ve daha fazlası'],
+      ['fiiller', '⚡', '#dcf9e7', 'Fiiller', 'Çekim tabloları ve örnekler'],
+      ['alistirma', '📝', '#e3fbec', 'Çalışma Defteri', 'Etkileşimli alıştırmalar, anında kontrol'],
+      ['test', '🎯', '#e8fbef', 'Test Çöz', 'Kendini dene: çoktan seçmeli ve dinleme']
     ];
     const x = xpState(), lv = lvlOf(x.total);
     const Q = C.quotes || [];
     view.innerHTML = `<section class="gt-home"><div class="gt-title"><h2>Çeviri</h2></div>${trBoxHtml()}<div class="hero-hints gt-hints">${['Nasılsın?', 'Ne kadar?', 'Anlamadım', 'Su istiyorum', 'Makine bozuldu', 'معلش'].map(x => `<button type="button" data-hint="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>` + `
       <div class="sec-h"><h2>Modüller</h2></div>
-      <div class="grid g3">${mods.map((m, i) => `<a class="card mod vivid-mod" href="#/${m[0]}" style="--mc:${NAV_COL[m[0]] || '#E9C46A'};animation-delay:${i * 40}ms"><div class="ic">${m[1]}</div><div><b>${m[3]}</b><small>${m[4]}</small></div><span class="go">${ic('arrow')}</span></a>`).join('')}</div>
+      <div class="grid g3">${mods.map((m, i) => `<a class="card mod vivid-mod" href="#/${m[0]}" style="--mc:${NAV_COL[m[0]] || '#22d263'};animation-delay:${i * 40}ms"><div class="ic">${m[1]}</div><div><b>${m[3]}</b><small>${m[4]}</small></div><span class="go">${ic('arrow')}</span></a>`).join('')}</div>
       <div class="sec-h"><h2>Mısır lehçesi ipuçları</h2></div>
       <div class="grid g3">
         <div class="card pad"><b>ج = G</b><p style="margin:6px 0 0;color:var(--muted)">Mısır'da ج sert "g" okunur: <span class="ar">جميل</span> → gamiil (güzel).</p></div>
@@ -400,10 +400,10 @@
         <div class="card pad"><b>ب- = şimdiki zaman</b><p style="margin:6px 0 0;color:var(--muted)">Fiilin başına b- gelir: <span class="ar">باكل</span> → bākol (yiyorum).</p></div>
       </div>
       <div class="stats">
-        <div class="stat vivid" style="--g1:#7C5CFF;--g2:#C084FC"><div class="ringbox">${ringSvg(x.n / DAILY_GOAL, 58, '#fff')}<span>${Math.min(100, Math.round(x.n / DAILY_GOAL * 100))}%</span></div><div><b>${Math.min(x.n, DAILY_GOAL)}/${DAILY_GOAL} XP</b><small>Günlük hedef</small></div></div>
-        <div class="stat vivid" style="--g1:#FFB020;--g2:#FF7A45"><div class="ic">🏅</div><div><b>Seviye ${lv}</b><small>${esc(lvlName(lv))} · ${x.total} XP</small></div></div>
-        <div class="stat vivid" style="--g1:#FF5D73;--g2:#FF5DA2"><div class="ic flame">🔥</div><div><b>${s.n} gün</b><small>çalışma serisi</small></div></div>
-        <a class="stat vivid" href="#/kartlar${due ? '/tekrar' : ''}" style="--g1:#22C55E;--g2:#2EC4F1;text-decoration:none"><div class="ic">🃏</div><div><b>${due} kart</b><small>${due ? 'tekrar bekliyor →' : learned + ' kart öğrenildi'}</small></div></a>
+        <div class="stat vivid" style="--g1:#23d564;--g2:#2cdd6d"><div class="ringbox">${ringSvg(x.n / DAILY_GOAL, 58, '#fff')}<span>${Math.min(100, Math.round(x.n / DAILY_GOAL * 100))}%</span></div><div><b>${Math.min(x.n, DAILY_GOAL)}/${DAILY_GOAL} XP</b><small>Günlük hedef</small></div></div>
+        <div class="stat vivid" style="--g1:#1fbe59;--g2:#21cc60"><div class="ic">🏅</div><div><b>Seviye ${lv}</b><small>${esc(lvlName(lv))} · ${x.total} XP</small></div></div>
+        <div class="stat vivid" style="--g1:#23d664;--g2:#23d664"><div class="ic flame">🔥</div><div><b>${s.n} gün</b><small>çalışma serisi</small></div></div>
+        <a class="stat vivid" href="#/kartlar${due ? '/tekrar' : ''}" style="--g1:#22C55E;--g2:#1fbe59;text-decoration:none"><div class="ic">🃏</div><div><b>${due} kart</b><small>${due ? 'tekrar bekliyor →' : learned + ' kart öğrenildi'}</small></div></a>
       </div>` + (Q.length ? `<section class="quote q-small fade" id="quote"></section>` : '');
     // Günün sözü: her gün değişir, oklarla önceki/sonraki günlere bakılır / Saying of the day, browsable
     let qOff = 0;
@@ -820,7 +820,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
   };
 
   // ── Ortak Kelimeler / Türkçe ile Mısır Arapçasında ortak ve benzer kelimeler ──
-  const ORT_TAG = { 'Ortak': '#1B3F7A', 'Osmanlı': '#EA580C', 'Batı': '#0E9384', 'Dikkat': '#E11D48' };
+  const ORT_TAG = { 'Ortak': '#227340', 'Osmanlı': '#1cae52', 'Batı': '#178a41', 'Dikkat': '#1db153' };
   const ORT_SHORT = { 1: 'Selamlaşma', 2: 'Din ve kültür', 3: 'İnsanlar ve meslekler', 4: 'Duygular ve soyut', 5: 'Zaman ve takvim', 6: 'Doğa ve yer', 7: 'Ev ve mutfak', 8: 'Yiyecek ve içecek', 9: 'Alışveriş ve iş', 10: 'Devlet ve ordu', 11: 'Osmanlı hitapları', 12: 'Batı kökenliler', 13: 'Dikkat: farklı anlam', 14: 'Örnek cümleler', 15: 'Ek kelimeler' };
   const nA = s => String(s || '').replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
   const nT = s => String(s || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().replace(/[çğıöşüâîû]/g, c => ({ 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' }[c]));
@@ -847,7 +847,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
     const card = w => `<article class="card entry fade ort-c" style="--tc:${ORT_TAG[w.tag]}"><div class="top-row"><span class="tag ort-tg"><i class="ort-dot" style="background:${ORT_TAG[w.tag]}"></i>${esc(w.tag)}</span><span class="lv">${esc(ORT_SHORT[w.sec] || '')}</span>${playBtn(w.ar)}</div>
       <div class="ar">${esc(w.ar)}</div><div class="read-row"><span><small>Okunuş</small> <span class="ok">${esc(w.ok)}</span></span><span><small>Franko</small> <span class="fr">${esc(w.fr)}</span></span></div>
       <div class="tr">${esc(w.tr)}</div>${w.note ? `<div class="meta">${esc(w.note)}</div>` : ''}</article>`;
-    const exCard = w => `<article class="card entry fade ort-c" style="--tc:#1B3F7A"><div class="top-row"><span class="tag ort-tg"><i class="ort-dot" style="background:#1B3F7A"></i>Örnek cümle</span>${playBtn(w.ar)}</div>
+    const exCard = w => `<article class="card entry fade ort-c" style="--tc:#227340"><div class="top-row"><span class="tag ort-tg"><i class="ort-dot" style="background:#227340"></i>Örnek cümle</span>${playBtn(w.ar)}</div>
       <div class="ar">${esc(w.ar)}</div><div class="read-row"><span><small>Okunuş</small> <span class="ok">${esc(w.ok)}</span></span><span><small>Franko</small> <span class="fr">${esc(w.fr)}</span></span></div><div class="tr">${esc(w.tr)}</div></article>`;
     let list = [], shown = 0;
     const draw = reset => {
@@ -1165,7 +1165,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
       return;
     }
     view.innerHTML = pageHead('Gramer', 'Mısır lehçesinin temel yapıları: sade anlatım, tablolar ve sesli örneklerle.', `<a class="btn ghost" href="#/fiiller">${ic('verb')} Fiil çekimleri</a>`) +
-      `<div class="grid g3">${L.map((x, k) => `<a class="card mod" href="#/gramer/${esc(x.id)}"><div class="ic" style="background:#F1E8FB">${esc(x.emoji || '✍️')}</div><div><b>${k + 1}. ${esc(x.title)}</b><small>${esc(x.summary || '')}</small></div></a>`).join('')}</div>`;
+      `<div class="grid g3">${L.map((x, k) => `<a class="card mod" href="#/gramer/${esc(x.id)}"><div class="ic" style="background:#e8fbef">${esc(x.emoji || '✍️')}</div><div><b>${k + 1}. ${esc(x.title)}</b><small>${esc(x.summary || '')}</small></div></a>`).join('')}</div>`;
   };
 
   // ── Fiiller / Verbs ──
@@ -1282,7 +1282,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
       return;
     }
     view.innerHTML = pageHead('Çalışma Defteri', 'Etkileşimli alıştırmalar. Cevaplarını Arapça harflerle ya da Franko ile yazabilirsin; anında kontrol edilir.') +
-      `<div class="grid g3">${U.map(x => `<a class="card mod" href="#/alistirma/${esc(x.id)}"><div class="ic" style="background:#E0F2FE">${esc(x.emoji || '📝')}</div><div><b>${esc(x.title)}</b><small>${x.exercises.length} alıştırma${best[x.id] != null ? ' · En iyi: %' + best[x.id] : ''}</small></div></a>`).join('')}</div>`;
+      `<div class="grid g3">${U.map(x => `<a class="card mod" href="#/alistirma/${esc(x.id)}"><div class="ic" style="background:#e3fbec">${esc(x.emoji || '📝')}</div><div><b>${esc(x.title)}</b><small>${x.exercises.length} alıştırma${best[x.id] != null ? ' · En iyi: %' + best[x.id] : ''}</small></div></a>`).join('')}</div>`;
   };
 
   // ── Test / Quiz ──
