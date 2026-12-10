@@ -827,3 +827,26 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(124, 92, 255, 
 .ck-opt { background: var(--line); color: var(--muted); }
 .ck-tog .chips { grid-column: 1 / -1; }
 @media (min-width: 721px) { .ck-tog .chips { grid-column: auto; } }
+
+/* NSCS alt bandi: Firma Rehberi ile ayni */
+.foot .nscs-alt { display: block; max-width: 1240px; margin: 26px auto 0; padding: 16px 12px 22px; background: #124e5c; border: 0; border-radius: 18px; text-align: center; }
+.foot .nscs-alt h5 { margin: 0 0 12px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 5px; }
+.foot .nscs-alt .sira { display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
+.foot .nscs-alt a { display: flex; flex-direction: column; align-items: center; margin: 0; color: #fff; }
+.foot .nscs-alt a:hover { color: #fff; transform: translateY(-3px); }
+.nscs-alt .ik { height: 38px; display: flex; align-items: flex-end; justify-content: center; }
+.nscs-alt .ik svg { width: 38px; height: 38px; display: block; }
+.nscs-alt .ik img { height: 38px; width: auto; display: block; }
+.nscs-alt .ik .ayn { width: 46px; height: 46px; background: #22c55e; -webkit-mask: url(logo-ayn.png) center / contain no-repeat; mask: url(logo-ayn.png) center / contain no-repeat; }
+.nscs-alt small { margin-top: 9px; font-size: 9px; line-height: 11px; font-weight: 700; letter-spacing: 1.2px; white-space: nowrap; }
+.nscs-alt .sos small { letter-spacing: .5px; }
+.nscs-alt .arp small { font-size: 11px; letter-spacing: 0; }
+@media (max-width: 1100px) {
+  .foot .nscs-alt .sira { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 6px; }
+  .nscs-alt .ik { height: 26px; }
+  .nscs-alt .ik svg { width: 24px; height: 24px; }
+  .nscs-alt .ik img { height: 22px; max-width: 100%; object-fit: contain; }
+  .nscs-alt .ik .ayn { width: 28px; height: 28px; }
+  .nscs-alt small, .nscs-alt .sos small { margin-top: 6px; font-size: 8px; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+  .nscs-alt .arp small { font-size: 9px; }
+}
