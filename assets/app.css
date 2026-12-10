@@ -859,9 +859,16 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 .side .nav-h { color: #e5e7eb !important; }
 .side .nav a, .side .brand b { color: #fff; }
 .side .brand b { color: #fff !important; }
-.foot, .foot .nscs-alt { background: #5f6876 !important; }
-.foot, .foot p, .foot .foot-b { color: #eceef2; }
-.foot a { color: #eceef2; }
-.foot a:hover, .foot-name:hover { color: #86efac; }
+.foot, .foot .nscs-alt { background: var(--bg) !important; }
+.foot { border-top: 1px solid var(--line); }
+.foot, .foot p, .foot .foot-b, .foot h4, .foot a, .foot .foot-name, .foot .nscs-alt h5, .foot .nscs-alt a, .foot .nscs-alt a:hover { color: var(--ink); }
+.foot a:hover, .foot .foot-name:hover { color: #15803d; }
+.foot-b, .foot .foot-logos, .foot .nscs-alt { border-top-color: var(--line); }
+/* yukari ok yazinin ustune binmesin */
+.foot-b { padding-right: 60px; }
+.nscs-alt .ik img.l-koyu { display: none; }
+:root[data-theme="dark"] .nscs-alt .ik img.l-koyu { display: block; }
+:root[data-theme="dark"] .nscs-alt .ik img.l-acik { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nscs-alt .ik img.l-koyu { display: block; } :root:not([data-theme="light"]) .nscs-alt .ik img.l-acik { display: none; } }
 :root[data-theme="dark"] { --bg: #16181c; --bg2: #1c1f24; --surface: #22262c; --surface2: #2a2f36; --line: #383e47; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16181c; --bg2: #1c1f24; --surface: #22262c; --surface2: #2a2f36; --line: #383e47; } }
