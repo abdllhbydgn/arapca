@@ -1,27 +1,27 @@
 // Arapça Öğren — Service Worker
 // Siteyi bir kez (internetteyken) açtıktan sonra tüm portal ve veriler internetsiz de çalışır.
 // İçerik güncellendiğinde CACHE_NAME sürümünü artırın; tarayıcı eski önbelleği silip yenisini indirir.
-const CACHE_NAME = 'arapca-ogren-v77';
+const CACHE_NAME = 'arapca-ogren-v78';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/app.css?v=77',
-  './assets/tr-config.js?v=77',
-  './assets/app.js?v=77',
+  './assets/app.css?v=78',
+  './assets/tr-config.js?v=78',
+  './assets/app.js?v=78',
   './assets/logo.png',
-  './assets/legal.js?v=77',
+  './assets/legal.js?v=78',
   './assets/logo-ayn.png',
   './assets/alt-nscs-beyaz.png',
   './assets/alt-nscs-siyah.png',
   './assets/alt-nscs-nsiyah.png',
   './assets/portal-logo-seffaf.png',
   './assets/nscs-logo-beyaz.png',
-  './data/dict.js?v=77',
-  './data/content.js?v=77',
-  './data/ortak.js?v=77',
-  './data/verbs.js?v=77',
-  './assets/fb-config.js?v=77',
-  './assets/members.js?v=77',
+  './data/dict.js?v=78',
+  './data/content.js?v=78',
+  './data/ortak.js?v=78',
+  './data/verbs.js?v=78',
+  './assets/fb-config.js?v=78',
+  './assets/members.js?v=78',
   './manifest.json',
   './icon-192.png',
   './favicon.png',
