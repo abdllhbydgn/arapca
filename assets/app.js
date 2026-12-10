@@ -358,7 +358,7 @@
       if (ni && keepTxt) { ni.value = keepTxt; ni.dispatchEvent(new Event('input')); if (keepFocus) ni.focus(); }
     } else if (!render._first) window.scrollTo(0, 0);
     render._first = false; render._done = true;
-    { const h1 = ($('.ph h1', view) || {}).textContent; const pg = h1 ? h1.replace(/^[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]+/, '').trim() : ''; document.title = pg ? 'Arapça Öğren | ' + pg : 'Arapça Öğren | Mısır Lehçesi Portalı'; }
+    { const h1 = ($('.ph h1', view) || {}).textContent; const pg = h1 ? h1.replace(/^[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]+/, '').trim() : ''; document.title = pg ? 'Arapça Öğren | ' + pg : 'Arapça Öğren'; }
   }
   render._first = true;
   const go = h => { location.hash = h; };
