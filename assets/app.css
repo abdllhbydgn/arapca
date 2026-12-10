@@ -829,7 +829,7 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(124, 92, 255, 
 @media (min-width: 721px) { .ck-tog .chips { grid-column: auto; } }
 
 /* NSCS alt bandi: Firma Rehberi ile ayni */
-.foot .nscs-alt { display: block; max-width: 1240px; margin: 26px auto 0; padding: 16px 12px 22px; background: #124e5c; border: 0; border-radius: 18px; text-align: center; }
+.foot .nscs-alt { display: block; max-width: 1240px; margin: 26px auto 0; padding: 18px 12px 4px; background: var(--navy); border: 0; border-top: 1px solid rgba(255,255,255,.08); border-radius: 0; text-align: center; }
 .foot .nscs-alt h5 { margin: 0 0 12px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 5px; }
 .foot .nscs-alt .sira { display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
 .foot .nscs-alt a { display: flex; flex-direction: column; align-items: center; margin: 0; color: #fff; }
