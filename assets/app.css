@@ -880,3 +880,12 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 /* Alt logo yazilari tek tip */
 .nscs-alt small, .nscs-alt .sos small, .nscs-alt .arp small { font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .4px; }
 @media (max-width: 1100px) { .nscs-alt small, .nscs-alt .sos small, .nscs-alt .arp small { font-size: 9.5px; line-height: 12px; letter-spacing: 0; } }
+
+/* NSCS logosu (16.12.2026) */
+.brand img.brand-logo, .side .brand img.brand-logo { width: 190px; max-width: 100%; height: auto; filter: none; }
+@media (max-width: 900px) { .side .brand img.brand-logo { width: 176px; height: auto; } }
+.foot-logo { height: 54px; }
+.foot-logo.l-koyu { display: none; }
+:root[data-theme="dark"] .foot-logo.l-koyu { display: block; }
+:root[data-theme="dark"] .foot-logo.l-acik { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot-logo.l-koyu { display: block; } :root:not([data-theme="light"]) .foot-logo.l-acik { display: none; } }
