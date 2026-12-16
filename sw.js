@@ -1,11 +1,11 @@
 // Arapça Öğren — Service Worker
 // Siteyi bir kez (internetteyken) açtıktan sonra tüm portal ve veriler internetsiz de çalışır.
 // İçerik güncellendiğinde CACHE_NAME sürümünü artırın; tarayıcı eski önbelleği silip yenisini indirir.
-const CACHE_NAME = 'arapca-ogren-v83';
+const CACHE_NAME = 'arapca-ogren-v84';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/app.css?v=82',
+  './assets/app.css?v=84',
   './assets/tr-config.js?v=80',
   './assets/app.js?v=80',
   './assets/logo.png',
