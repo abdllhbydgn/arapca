@@ -891,3 +891,7 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .foot-logo.l-koyu { display: block; } :root:not([data-theme="light"]) .foot-logo.l-acik { display: none; } }
 
 @media (min-width: 721px) and (max-width: 1500px) { .foot .nscs-alt .sira { gap: 18px; } .nscs-alt .ik img { height: 28px; } }
+
+/* alt bant: yazi logonun hemen altinda */
+.foot .nscs-alt .sira a small { margin-top: 4px !important; }
+@media (max-width: 720px) { .foot .nscs-alt .sira a small { margin-top: 3px !important; } }
