@@ -1,11 +1,11 @@
 // Arapça Öğren — Service Worker
 // Siteyi bir kez (internetteyken) açtıktan sonra tüm portal ve veriler internetsiz de çalışır.
 // İçerik güncellendiğinde CACHE_NAME sürümünü artırın; tarayıcı eski önbelleği silip yenisini indirir.
-const CACHE_NAME = 'arapca-ogren-v87';
+const CACHE_NAME = 'arapca-ogren-v88';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/app.css?v=86',
+  './assets/app.css?v=88',
   './assets/tr-config.js?v=80',
   './assets/app.js?v=80',
   './assets/logo.png',
@@ -49,6 +49,7 @@ self.addEventListener('fetch', (event) => {
   const sameOrigin = url.origin === self.location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return;
+  if (sameOrigin && /\.mp4$/.test(url.pathname)) return; // video: tarayıcı kendisi (aralıklı istek) yüklesin
   const put = (res) => {
     if (res && (res.ok || res.type === 'opaque')) {
       const copy = res.clone();
