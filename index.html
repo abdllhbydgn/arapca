@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/app.css?v=86">
+  <link rel="stylesheet" href="assets/app.css?v=88">
   <script>try{var t=localStorage.getItem('masri.theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 </head>
 <body>
@@ -58,6 +58,10 @@
       </header>
       <div class="pnav" id="pnav" aria-label="Sayfa gezinme"></div>
       <main class="content" id="view" tabindex="-1"></main>
+      <section class="hv-sec" id="hvSec" aria-label="NSCS" hidden>
+        <h2 class="hv-title">NSCS Tanıtım Videosu</h2>
+        <div class="hv-box"><video id="hvVid" controls playsinline preload="metadata" poster="tanitim/nscs_tanitim_a_kapak.jpg?v=1" src="tanitim/nscs_tanitim_a.mp4?v=1"></video><button type="button" id="hvSes" class="hv-ses" hidden>&#128266; Sesi aç</button></div>
+      </section>
       <footer class="foot">
         <div class="foot-in">
           <div>
@@ -123,5 +127,41 @@
   <script src="assets/legal.js?v=87"></script>
   <script src="assets/fb-config.js?v=80"></script>
   <script src="assets/members.js?v=80"></script>
+  <script>
+  /* Ana sayfada alt bilginin üstündeki tanıtım videosu: görünür olunca sesli başlar; tarayıcı izin vermezse sessiz başlar, ilk dokunuşta ses açılır. */
+  (function () {
+    var sec = document.getElementById('hvSec'), v = document.getElementById('hvVid'), b = document.getElementById('hvSes');
+    if (!sec || !v) return;
+    var gorunur = false, basladi = false, bekliyor = false;
+    function ana() { var h = location.hash.replace(/^#\/?/, ''); return h === '' || h.charAt(0) === '?'; }
+    function ilkDokunus(e) {
+      if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab')) return;
+      bitir();
+      var icinde = e.target && v.contains && (e.target === v);
+      v.muted = false; if (!icinde) { v.currentTime = 0; } var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function bekle() { if (bekliyor) return; bekliyor = true; b.hidden = false; document.addEventListener('click', ilkDokunus, true); document.addEventListener('touchend', ilkDokunus, true); document.addEventListener('keydown', ilkDokunus, true); }
+    function bitir() { bekliyor = false; b.hidden = true; document.removeEventListener('click', ilkDokunus, true); document.removeEventListener('touchend', ilkDokunus, true); document.removeEventListener('keydown', ilkDokunus, true); }
+    function baslat() {
+      basladi = true; v.muted = false;
+      var p = v.play();
+      if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') { v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () {}); bekle(); } });
+    }
+    function guncelle() {
+      var a = ana(); sec.hidden = !a;
+      if (!a) { v.pause(); return; }
+      if (gorunur && !v.ended) { if (!basladi) baslat(); else if (v.paused && v._otoDurdu) { v._otoDurdu = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); bitir(); v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    window.addEventListener('hashchange', guncelle);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (l) {
+        gorunur = l[0].isIntersecting;
+        if (gorunur) guncelle(); else if (!v.paused) { v._otoDurdu = true; v.pause(); }
+      }, { threshold: 0.5 }).observe(v);
+    } else { gorunur = true; }
+    guncelle();
+  })();
+  </script>
 </body>
 </html>
