@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nP8PhJ39bz5PLHFir0ELndwvzeCHsYEu6CJvc8zOpv4=' 'sha256-5ElpXd6de6elBfDDdpY412RCJqx11eLPr9RVlj13xiU=' 'sha256-FeH1evCAmRmM//3faK5bqlfI8qXCdbz8cVybJ1xJsNI=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://fonts.gstatic.com https://www.gstatic.com https://fragrant-leaf-0b86.abdllhbydgn.workers.dev; frame-src https://baydogan-ailesi.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nP8PhJ39bz5PLHFir0ELndwvzeCHsYEu6CJvc8zOpv4=' 'sha256-5ElpXd6de6elBfDDdpY412RCJqx11eLPr9RVlj13xiU=' 'sha256-1V1U3WVWK3WFKnybyb2owfNG1zK1HtZc+nDDg0uDgfQ=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https://nscstr.com https://www.nscstr.com; connect-src 'self' https://*.googleapis.com https://fonts.gstatic.com https://www.gstatic.com https://fragrant-leaf-0b86.abdllhbydgn.workers.dev; frame-src https://baydogan-ailesi.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Arapça Öğren</title>
   <meta name="description" content="Mısır Arapçası (Masri) öğrenme portalı: Türkçe ⇄ Mısır lehçesi çeviri, sözlük, kelime kartları, alfabe, konuşma rehberi, gramer, fiiller, alıştırmalar ve testler. İnternetsiz de çalışır.">
@@ -62,7 +62,7 @@
       <main class="content" id="view" tabindex="-1"></main>
       <section class="hv-sec" id="hvSec" aria-label="NSCS" hidden>
         <h2 class="hv-title">NSCS Tanıtım Videosu</h2>
-        <div class="hv-box"><video id="hvVid" controls playsinline preload="metadata" poster="tanitim/nscs_tanitim_a_kapak.jpg?v=1" src="tanitim/nscs_tanitim_a.mp4?v=1"></video><button type="button" id="hvSes" class="hv-ses" hidden>&#128266; Sesi aç</button></div>
+        <div class="hv-box"><video id="hvVid" controls playsinline preload="none" poster="tanitim/nscs_tanitim_a_kapak.jpg?v=1" data-src="https://nscstr.com/nscs_tanitim_a.mp4?v=1" data-yedek="tanitim/nscs_tanitim_a.mp4?v=1"></video><button type="button" id="hvSes" class="hv-ses" hidden>&#128266; Sesi aç</button></div>
       </section>
       <footer class="foot">
         <div class="foot-in">
@@ -152,9 +152,14 @@
     function guncelle() {
       var a = ana(); sec.hidden = !a;
       if (!a) { v.pause(); return; }
-      if (gorunur && !v.ended) { if (!basladi) baslat(); else if (v.paused && v._otoDurdu) { v._otoDurdu = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      if (v.getAttribute('src') && gorunur && !v.ended) { if (!basladi) baslat(); else if (v.paused && v._otoDurdu) { v._otoDurdu = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
     }
     b.addEventListener('click', function (e) { e.stopPropagation(); bitir(); v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    // Video sayfa tamamen açıldıktan SONRA indirilir; nscstr.com'da yoksa sitedeki kopya kullanılır / load the video after the page, fall back to the local copy
+    var yedekte = false;
+    v.addEventListener('error', function () { if (yedekte || !v.getAttribute('src')) return; yedekte = true; basladi = false; bitir(); v.src = v.getAttribute('data-yedek'); guncelle(); });
+    function yukle() { v.preload = 'metadata'; v.src = v.getAttribute('data-src'); guncelle(); }
+    if (document.readyState === 'complete') yukle(); else window.addEventListener('load', yukle, { once: true });
     window.addEventListener('hashchange', guncelle);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (l) {
