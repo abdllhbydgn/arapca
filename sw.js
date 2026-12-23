@@ -1,7 +1,7 @@
 // Arapça Öğren — Service Worker
 // Siteyi bir kez (internetteyken) açtıktan sonra tüm portal ve veriler internetsiz de çalışır.
 // İçerik güncellendiğinde CACHE_NAME sürümünü artırın; tarayıcı eski önbelleği silip yenisini indirir.
-const CACHE_NAME = 'arapca-ogren-v91';
+const CACHE_NAME = 'arapca-ogren-v92';
 const APP_SHELL = [
   './',
   './index.html',
@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   // Sürüm numaralı (?v=N) dosyalar ve yazı tipleri: önce önbellek (anında açılır; yeni sürümde adres değiştiği için güncel kalır)
-  if (isFont || (sameOrigin && /[?&]v=d+/.test(url.search))) {
+  if (isFont || (sameOrigin && /[?&]v=\d+/.test(url.search))) {
     event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put)));
     return;
   }
