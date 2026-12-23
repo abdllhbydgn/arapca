@@ -352,8 +352,9 @@
     try { if (window.MASRI_AFTER_RENDER) window.MASRI_AFTER_RENDER(r, a, q); } catch (e) {}
     drawPnav(r);
     if (soft) {
-      window.scrollTo(0, keepY);
-      setTimeout(() => { view.style.minHeight = ''; window.scrollTo(0, keepY); }, 900);
+      window.scrollTo({ top: keepY, behavior: 'instant' });
+      // Gecikmeli ikinci kaydırma YOK: kullanıcı bu arada aşağı indiyse sayfayı geri yukarı çekiyordu / no delayed re-scroll, it pulled the user back up
+      setTimeout(() => { view.style.minHeight = ''; }, 900);
       const ni = $('#trIn');
       if (ni && keepTxt) { ni.value = keepTxt; ni.dispatchEvent(new Event('input')); if (keepFocus) ni.focus(); }
     } else if (!render._first) window.scrollTo(0, 0);
