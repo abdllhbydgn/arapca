@@ -994,7 +994,7 @@ Yön "tr" ise Türkçe → Mısır lehçesi, "ar" ise Mısır lehçesi/Arapça �
 
   // ── Sözlük / Dictionary ──
   ROUTES.sozluk = function (a, q) {
-    const cat = q.cat || '', lv = q.lv || '', kind = q.k || '', sub = q.sub || '';
+    const cat = q.cat || '', lv = q.lv || '', kind = q.k === 'w' || q.k === 'p' ? q.k : '', sub = q.sub || '';
     const counts = {};
     E.forEach(e => counts[e.cat] = (counts[e.cat] || 0) + 1);
     view.innerHTML = pageHead('Sözlük', 'Mısır lehçesi kelime ve ifadeler. Türkçe, Arapça ya da Franko yazarak arayın.',
