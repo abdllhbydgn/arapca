@@ -1,7 +1,7 @@
 # Arapça Öğren — Mağaza Hazırlık Dosyası
 
-Gizlilik politikası bağlantısı (mağazalar ister): **https://abdllhbydgn.github.io/arapca/gizlilik.html**
-Uygulama adresi: https://abdllhbydgn.github.io/arapca/
+Gizlilik politikası bağlantısı (mağazalar ister): **https://arabic.nscstr.com/gizlilik.html**
+Uygulama adresi: https://arabic.nscstr.com/
 Geliştirici iletişim e-postası: abdullah.baydogan@nscstr.com
 Önerilen paket kimliği (Package ID): `com.abdllhbydgn.arapca`
 Kategori: **Eğitim (Education)** · Yaş: herkes (3+) · Fiyat: ücretsiz · Reklam yok · Uygulama içi satın alma yok
@@ -109,7 +109,7 @@ Note: free-text translation and live voice need an internet connection. The app 
 
 ## Yayın adımları (kısa)
 1. play.google.com/console → geliştirici hesabı (25 $ tek sefer, kimlik doğrulama).
-2. PWABuilder.com → adres: https://abdllhbydgn.github.io/arapca/ → Package for Stores → Android → Package ID `com.abdllhbydgn.arapca` → **AAB** indir. Aynı ekrandaki **imzalama anahtarı (signing key)** dosyasını ve şifresini GÜVENLİ SAKLAYIN; sonraki güncellemeler için gerekir.
+2. PWABuilder.com → adres: https://arabic.nscstr.com/ → Package for Stores → Android → Package ID `com.abdllhbydgn.arapca` → **AAB** indir. Aynı ekrandaki **imzalama anahtarı (signing key)** dosyasını ve şifresini GÜVENLİ SAKLAYIN; sonraki güncellemeler için gerekir.
 3. Play Console'da yeni uygulama → bu dosyadaki metinler, görseller ve gizlilik bağlantısı → AAB yükle.
 4. Kişisel hesaplarda: **12 test kullanıcısıyla 14 gün kapalı test**, sonra "Üretime başvur".
 

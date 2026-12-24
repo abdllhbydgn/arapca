@@ -62,7 +62,7 @@ async function limited(env, ip) {
 export default {
   async fetch(req, env, ctx, fetchImpl) {
     const doFetch = fetchImpl || fetch;
-    const allowed = (env.ALLOWED_ORIGINS || 'https://abdllhbydgn.github.io').split(',').map(s => s.trim());
+    const allowed = (env.ALLOWED_ORIGINS || 'https://abdllhbydgn.github.io,https://arabic.nscstr.com').split(',').map(s => s.trim());
     const origin = req.headers.get('Origin') || '';
     const ch = cors(origin, allowed);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: ch });
