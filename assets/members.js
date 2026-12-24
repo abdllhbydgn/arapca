@@ -42,7 +42,7 @@
       b.hidden = false;
       if (last !== '0') {
         b.className = 'tbtn acct-me';
-        b.innerHTML = avatar(last, '', '') + '<span class="acct-t">' + esc(last.trim().split(/s+/)[0]) + '</span>';
+        b.innerHTML = avatar(last, '', '') + '<span class="acct-t">' + esc(last.trim().split(/\s+/)[0]) + '</span>';
         b.href = '#/hesabim'; return;
       }
     } else {
@@ -52,7 +52,7 @@
     if (ST.user) {
       const nm = (ST.prof && ST.prof.name) || ST.user.displayName || ST.user.email || '?';
       b.className = 'tbtn acct-me';
-      b.innerHTML = avatar(nm, myPhoto(), isAdmin() ? 'adm' : '') + '<span class="acct-t">' + esc(String(nm).trim().split(/s+/)[0]) + '</span>';
+      b.innerHTML = avatar(nm, myPhoto(), isAdmin() ? 'adm' : '') + '<span class="acct-t">' + esc(String(nm).trim().split(/\s+/)[0]) + '</span>';
       b.title = nm + (isAdmin() ? ' (Admin)' : ST.role === 'pending' ? ' (onay bekliyor)' : '');
       b.href = '#/hesabim';
     } else {
@@ -328,7 +328,7 @@
     const [u, p] = await Promise.all([ST.db.collection('ar_users').get(), ST.db.collection('ar_progress').get()]);
     const xp = {};
     p.forEach(d => { xp[d.id] = d.data().xp || 0; });
-    return u.docs.map(d => Object.assign({ id: d.id, xp: xp[d.id] || 0 }, d.data()));
+    return u.docs.map(d => Object.assign({}, d.data(), { id: d.id, xp: Number(xp[d.id]) || 0 }));
   }
   async function adminHome() {
     view.innerHTML = pageHead('🛡️ Yönetim Paneli', 'Üyeleri onayla, verileri yedekle, duyuru yayınla.') + `<div id="adm" class="empty">Yükleniyor…</div>`;
