@@ -943,3 +943,5 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 }
 @media (max-width: 1420px) { .ck-date { display: none; } }
 [dir="rtl"] #speedBtn, [dir="rtl"] .ck b { direction: ltr; }
+/* Orta genişlik: saatler alt satıra iner, sağdan taşmaz / clocks move to their own row on mid widths */
+@media (min-width: 861px) and (max-width: 1360px) { .top { flex-wrap: wrap; row-gap: 8px; } .clocks { order: 9; width: 100%; justify-content: flex-end; } }
