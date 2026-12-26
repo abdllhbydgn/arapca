@@ -5,7 +5,7 @@ const CACHE_NAME = 'arapca-ogren-v97';
 const APP_SHELL = [
   './',
   './index.html',
-  './assets/app.css?v=89',
+  './assets/app.css?v=96',
   './assets/tr-config.js?v=80',
   './assets/app.js?v=93',
   './assets/logo.png',
