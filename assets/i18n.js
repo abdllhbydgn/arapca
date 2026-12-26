@@ -3,6 +3,132 @@
 (function () {
   // [Türkçe, English, العربية]
   var T = [
+    ["Geri", "Back", "رجوع"],
+    ["İleri", "Forward", "قدام"],
+    ["Ana sayfa", "Home", "الرئيسية"],
+    ["Kartlarla çalış", "Study with cards", "ذاكر بالكروت"],
+    ["Atölyede en çok duyacağın cümleler", "Sentences you will hear most in the workshop", "أكتر جمل هتسمعها في الورشة"],
+    ["Arap Alfabesi", "Arabic Alphabet", "الحروف العربي"],
+    ["Bu harfle başlayan kelimeler", "Words starting with this letter", "كلمات بتبدأ بالحرف ده"],
+    ["Kopyala", "Copy", "انسخ"],
+    ["Üç adımda cümleni kur: kim, ne zaman, ne yapıyor. Site Mısır lehçesindeki doğru söyleyişi yazar ve okur.", "Build a sentence in three steps: who, when, doing what. The site writes and reads it in Egyptian Arabic.", "كوّن جملتك في تلات خطوات: مين وإمتى وبيعمل إيه. الموقع بيكتبها وينطقها بالمصري."],
+    ["Kim yapıyor?", "Who is doing it?", "مين بيعمل؟"],
+    ["Ne zaman?", "When?", "إمتى؟"],
+    ["Ne yapıyor?", "Doing what?", "بيعمل إيه؟"],
+    ["Ben (erkek)", "I (male)", "أنا (راجل)"],
+    ["Ben (kadın)", "I (female)", "أنا (ست)"],
+    ["Sen (erkek)", "You (male)", "إنت"],
+    ["Sen (kadın)", "You (female)", "إنتي"],
+    ["O (erkek)", "He", "هو"],
+    ["O (kadın)", "She", "هي"],
+    ["Biz", "We", "إحنا"],
+    ["Siz", "You (plural)", "إنتو"],
+    ["Onlar", "They", "هما"],
+    ["Şu an (yapıyorum)", "Now (I am doing)", "دلوقتي (بعمل)"],
+    ["Genelde (yaparım)", "Usually (I do)", "عادةً (بعمل)"],
+    ["Geçmiş (yaptım)", "Past (I did)", "ماضي (عملت)"],
+    ["Gelecek (yapacağım)", "Future (I will do)", "مستقبل (هعمل)"],
+    ["Emir (yap!)", "Command (do!)", "أمر (اعمل!)"],
+    ["İstek (yapmak istiyorum)", "Wish (I want to do)", "رغبة (عايز أعمل)"],
+    ["Gerek (yapmalıyım)", "Need (I must do)", "لازم (لازم أعمل)"],
+    ["Yapabilir (yapabilirim)", "Ability (I can do)", "قدرة (أقدر أعمل)"],
+    ["Mısır lehçesinde en çok kullanılan fiiller: geçmiş, şimdiki zaman ve çekimleri.", "The most used verbs in Egyptian Arabic: past, present and conjugations.", "أكتر أفعال مستخدمة في المصري: الماضي والمضارع والتصريف."],
+    ["Geçmiş (o)", "Past (he)", "الماضي (هو)"],
+    ["Şimdiki (ben)", "Present (I)", "المضارع (أنا)"],
+    ["Sözlükte", "In the dictionary", "في القاموس"],
+    ["Sözlükteki tüm fiilleri gör →", "See all verbs in the dictionary →", "شوف كل الأفعال في القاموس ←"],
+    ["Fiil ara (ör. gitmek, اكل, akal)…", "Search a verb (e.g. gitmek, اكل, akal)…", "دوّر على فعل (اكل، akal)…"],
+    ["Geçmiş zaman (o)", "Past (he)", "الماضي (هو)"],
+    ["Geniş/şimdiki zaman (ben)", "Present (I)", "المضارع (أنا)"],
+    ["Emir", "Command", "الأمر"],
+    ["Geçmiş zaman çekimi", "Past tense conjugation", "تصريف الماضي"],
+    ["Zamir", "Pronoun", "الضمير"],
+    ["Arapça", "Arabic", "عربي"],
+    ["Franko", "Franco", "فرانكو"],
+    ["Olumsuz", "Negative", "النفي"],
+    ["Üye ol", "Sign up", "اشترك"],
+    ["Google ile giriş yap", "Sign in with Google", "ادخل بحساب جوجل"],
+    ["veya e-posta ile", "or with e-mail", "أو بالإيميل"],
+    ["E-posta", "E-mail", "الإيميل"],
+    ["Şifre", "Password", "كلمة السر"],
+    ["Şifremi unuttum", "Forgot password", "نسيت كلمة السر"],
+    ["En az 6 karakter", "At least 6 characters", "٦ حروف على الأقل"],
+    ["Şifreyi göster / gizle", "Show / hide password", "إظهار / إخفاء كلمة السر"],
+    ["Şifreyi göster", "Show password", "إظهار كلمة السر"],
+    ["Mısır lehçesinin temel yapıları: sade anlatım, tablolar ve sesli örneklerle.", "The basics of Egyptian Arabic: plain explanations, tables and audio examples.", "أساسيات المصري: شرح بسيط وجداول وأمثلة بالصوت."],
+    ["Fiil çekimleri", "Verb conjugations", "تصريف الأفعال"],
+    ["Bu bölüm üyelere özel", "This section is for members", "القسم ده للأعضاء بس"],
+    ["Ücretsiz üye ol, yönetici onayından sonra şunlar açılır:", "Sign up free; after admin approval you get:", "اشترك ببلاش، وبعد موافقة المدير هيتفتحلك:"],
+    ["Kelime kartları (3 kutu yöntemi)", "Flashcards (3-box method)", "كروت الكلمات (طريقة التلات صناديق)"],
+    ["Çalışma defteri ve", "Workbook and", "كراسة التمارين و"],
+    ["testler", "tests", "الاختبارات"],
+    ["Favoriler", "Favourites", "المفضلة"],
+    ["İlerlemen buluta kaydedilir: telefonda ve bilgisayarda aynı seviye", "Your progress is saved in the cloud: same level on phone and computer", "تقدمك بيتحفظ على النت: نفس المستوى على الموبايل والكمبيوتر"],
+    ["Okuma anahtarı ve ses kaymaları", "Reading key and sound shifts", "مفتاح القراية وتغيّر الأصوات"],
+    ["Franko harfleri ve Türkçe ↔ Mısır Arapçası düzenli farkları", "Franco letters and regular Turkish ↔ Egyptian differences", "حروف الفرانكو والفروق بين التركي والمصري"],
+    ["Franko (Latin harfli Arapça) okuma anahtarı", "Franco (Arabic in Latin letters) reading key", "مفتاح قراية الفرانكو"],
+    ["Ses kaymaları: Türkçe ile Mısır Arapçası arasındaki düzenli farklar", "Sound shifts: regular differences between Turkish and Egyptian Arabic", "تغيّر الأصوات بين التركي والمصري"],
+    ["Ortak", "Common", "مشتركة"],
+    ["Osmanlı", "Ottoman", "عثمانية"],
+    ["Batı", "Western", "غربية"],
+    ["Dikkat", "Watch out", "خلي بالك"],
+    ["Tüm bölümler", "All sections", "كل الأقسام"],
+    ["Selamlaşma", "Greetings", "التحيات"],
+    ["Din ve kültür", "Religion and culture", "الدين والثقافة"],
+    ["İnsanlar ve meslekler", "People and jobs", "الناس والمهن"],
+    ["Duygular ve soyut", "Feelings and abstract", "المشاعر والمعاني"],
+    ["Zaman ve takvim", "Time and calendar", "الوقت والتقويم"],
+    ["Doğa ve yer", "Nature and places", "الطبيعة والأماكن"],
+    ["Ev ve mutfak", "Home and kitchen", "البيت والمطبخ"],
+    ["Yiyecek ve içecek", "Food and drink", "الأكل والشرب"],
+    ["Alışveriş ve iş", "Shopping and work", "التسوق والشغل"],
+    ["Devlet ve ordu", "State and army", "الدولة والجيش"],
+    ["Osmanlı hitapları", "Ottoman forms of address", "ألقاب عثمانية"],
+    ["Batı kökenliler", "Western loanwords", "كلمات غربية"],
+    ["Dikkat: farklı anlam", "Watch out: different meaning", "خلي بالك: المعنى مختلف"],
+    ["Ek kelimeler", "Extra words", "كلمات إضافية"],
+    ["Örnek cümleler", "Example sentences", "جمل أمثلة"],
+    ["Türkçe, Arapça veya Franko ara…", "Search Turkish, Arabic or Franco…", "دوّر: تركي أو عربي أو فرانكو…"],
+    ["Mısır lehçesi kelime ve ifadeler. Türkçe, Arapça ya da Franko yazarak arayın.", "Egyptian Arabic words and phrases. Search in Turkish, Arabic or Franco.", "كلمات وتعبيرات مصرية. دوّر بالتركي أو العربي أو الفرانكو."],
+    ["Tümü", "All", "الكل"],
+    ["Kelimeler", "Words", "كلمات"],
+    ["İfadeler", "Phrases", "تعبيرات"],
+    ["Tüm kategoriler", "All categories", "كل الأنواع"],
+    ["Konfeksiyon Fabrikası", "Garment Factory", "مصنع الملابس"],
+    ["Selamlaşma & Nezaket", "Greetings & Courtesy", "التحية والذوق"],
+    ["Günlük Konuşma", "Daily Talk", "الكلام اليومي"],
+    ["Zamirler & Soru Kelimeleri", "Pronouns & Question Words", "الضماير وأدوات السؤال"],
+    ["Sayılar", "Numbers", "الأرقام"],
+    ["Zaman & Takvim", "Time & Calendar", "الوقت والتقويم"],
+    ["Aile & İnsanlar", "Family & People", "العيلة والناس"],
+    ["Meslekler", "Jobs", "المهن"],
+    ["Vücut & Sağlık", "Body & Health", "الجسم والصحة"],
+    ["Yiyecek & İçecek", "Food & Drink", "الأكل والشرب"],
+    ["Renkler", "Colours", "الألوان"],
+    ["Ev & Eşyalar", "Home & Things", "البيت والحاجات"],
+    ["Giyim", "Clothing", "اللبس"],
+    ["Şehir & Ulaşım", "City & Transport", "المدينة والمواصلات"],
+    ["Doğa & Hava", "Nature & Weather", "الطبيعة والجو"],
+    ["Hayvanlar", "Animals", "الحيوانات"],
+    ["Sıfatlar", "Adjectives", "الصفات"],
+    ["Yer & Yön", "Place & Direction", "المكان والاتجاه"],
+    ["Alışveriş & Para", "Shopping & Money", "التسوق والفلوس"],
+    ["Duygular", "Feelings", "المشاعر"],
+    ["Sosyal İlişkiler", "Social Life", "العلاقات"],
+    ["İş & Ofis", "Work & Office", "الشغل والمكتب"],
+    ["Fabrika & Tekstil", "Factory & Textile", "المصنع والنسيج"],
+    ["Teknik & Kalite", "Technical & Quality", "الفني والجودة"],
+    ["Okul & Eğitim", "School & Education", "المدرسة والتعليم"],
+    ["Teknoloji", "Technology", "التكنولوجيا"],
+    ["Acil Durumlar", "Emergencies", "الطوارئ"],
+    ["Bağlaçlar & Edatlar", "Conjunctions & Particles", "حروف الربط والجر"],
+    ["Mısır'a Özgü İfadeler", "Only-in-Egypt Phrases", "تعبيرات مصرية خالص"],
+    ["Deyimler & Kalıplar", "Idioms & Expressions", "أمثال وتعبيرات"],
+    ["Alfabe Kelimeleri", "Alphabet Words", "كلمات الحروف"],
+    ["Daha fazla göster", "Show more", "اعرض أكتر"],
+    ["Ara…", "Search…", "دوّر…"],
+    ["Bu sayfa yalnız yöneticiye açık.", "Admin only.", "الصفحة دي للمدير بس."],
+    ["Yükleniyor…", "Loading…", "بيحمّل…"],
     ['Arapça Öğren','Learn Arabic','اتعلم عربي'],['Ana Sayfa','Home','الرئيسية'],['Ana','Home','الرئيسية'],['Daha','More','المزيد'],
     ['Günün Kelimesi','Word of the Day','كلمة النهارده'],['Fabrika Dili','Factory Talk','لغة المصنع'],['Cümle Kur','Build a Sentence','كوّن جملة'],
     ['Ortak Kelimeler','Shared Words','كلمات مشتركة'],['Sözlük','Dictionary','القاموس'],['Öğren','Learn','اتعلم'],['Kelime Kartları','Flashcards','كروت الكلمات'],['Kartlar','Cards','الكروت'],
@@ -45,13 +171,17 @@
   if (lang !== 'en' && lang !== 'ar') lang = 'tr';
   var ATTR = ['placeholder', 'title', 'aria-label'];
   // Sözlük kayıtları ve Arapça içerik çevrilmez / never translate dictionary entries or Arabic content
-  var SKIP = 'script,style,svg,.ar,.entry,#gsPop,.quote,.langsw,textarea';
+  var SKIP = 'script,style,svg,.ar,.entry,#gsPop,.quote,.langsw,textarea,td';
 
   function tr(src) {
     var k = src.replace(/\s+/g, ' ').trim(), i = lang === 'en' ? 1 : 2;
     if (!k || lang === 'tr') return src;
     var out = MAP[k] ? MAP[k][i] : null;
     for (var n = 0; out === null && n < P.length; n++) if (P[n][0].test(k)) out = k.replace(P[n][0], P[n][i]);
+    if (out === null) {
+      var e = k.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü0-9]+\s)(.+)$/);
+      if (e && MAP[e[2]]) out = e[1] + MAP[e[2]][i];
+    }
     if (out === null) return src;
     return src.match(/^\s*/)[0] + out + src.match(/\s*$/)[0];
   }
@@ -98,6 +228,9 @@
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     lang = b.getAttribute('data-l');
+    // yön değişirken kapalı menü ekrandan geçmesin / keep the closed menu from sliding across when direction flips
+    var side = document.getElementById('side');
+    if (side) { side.style.transition = 'none'; setTimeout(function () { side.style.transition = ''; }, 60); }
     try { localStorage.setItem('uiLang', lang); } catch (err) {}
     apply();
   });
