@@ -945,3 +945,37 @@ body { background: radial-gradient(900px 500px at 100% -10%, rgba(35, 213, 100, 
 [dir="rtl"] #speedBtn, [dir="rtl"] .ck b { direction: ltr; }
 /* Orta genişlik: saatler alt satıra iner, sağdan taşmaz / clocks move to their own row on mid widths */
 @media (min-width: 861px) and (max-width: 1360px) { .top { flex-wrap: wrap; row-gap: 8px; } .clocks { order: 9; width: 100%; justify-content: flex-end; } }
+/* Telefon taraması / mobile audit fixes */
+@media (max-width: 860px) {
+  .bnav { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  /* 16px altı yazı kutusu iPhone'da ekranı büyütür / iOS zooms into fields under 16px */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+  .gt textarea.tr-in { font-size: 19px !important; }
+  .pnav a, .pnav button { white-space: nowrap; }
+  .quote.q-small .q-nav .icon-btn { width: 34px; height: 34px; }
+}
+@media (max-width: 370px) {
+  .top { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .top .icon-btn { width: 34px; height: 34px; }
+  .langsw { gap: 0; padding: 2px; }
+  .langsw button { padding: 7px 6px; }
+  .pnav { padding-left: 10px; padding-right: 10px; }
+}
+/* Tablolar telefona sığsın, Arapça sütun kesilmesin / tables fit on phones */
+@media (max-width: 560px) {
+  table.t { font-size: 12.5px; }
+  table.t th { padding: 8px 6px; white-space: normal; letter-spacing: 0; font-size: 10.5px; }
+  table.t td { padding: 8px 6px; overflow-wrap: anywhere; }
+  table.t td.ar { font-size: 17px; white-space: normal; overflow-wrap: normal; }
+}
+@media (max-width: 560px) {
+  /* 5 ve üzeri sütunlu tablolar / tables with 5+ columns */
+  table.t:has(tr > :nth-child(5)) { font-size: 11px; }
+  table.t:has(tr > :nth-child(5)) th { padding: 7px 3px; font-size: 9px; text-transform: none; overflow-wrap: anywhere; }
+  table.t:has(tr > :nth-child(5)) td { padding: 7px 3px; }
+  table.t:has(tr > :nth-child(5)) td.ar { font-size: 15px; }
+}
+/* Uzun başlıklı "sonraki konu" düğmesi ekranı genişletmesin / long next-topic buttons must wrap */
+@media (max-width: 860px) {
+  #view .btn { white-space: normal; max-width: 100%; min-width: 0; text-align: center; }
+}
